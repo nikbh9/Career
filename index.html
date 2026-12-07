@@ -1,0 +1,2985 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="showroom">
+  <title>FutureFit Compass — Teen Career Assessment &amp; Selection Explorer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f6f7fb;
+      --surface-container-low: #ffffff;
+      --surface-container: #eef1f8;
+      --surface-container-high: #e2e7f4;
+
+      /* Ink */
+      --on-surface: #141824;
+      --on-surface-variant: #4b5568;
+
+      /* Rules */
+      --outline: #cbd5e1;
+      --outline-variant: #e2e8f0;
+
+      /* Vibrant multi-color palette: Indigo, Teal, Electric Blue, Violet, Amber */
+      --primary: #4338ca;              /* Indigo */
+      --on-primary: #ffffff;
+      --primary-container: #e0e7ff;
+      --on-primary-container: #312e81;
+
+      --electric-blue: #1d4ed8;        /* Electric Blue */
+      --electric-blue-soft: #dbeafe;
+      --on-electric-blue-soft: #1e3a8a;
+
+      --teal: #0f766e;                 /* Teal */
+      --teal-soft: #ccfbf1;
+      --on-teal-soft: #115e59;
+
+      --violet: #6d28d9;               /* Violet */
+      --violet-soft: #ede9fe;
+      --on-violet-soft: #4c1d95;
+
+      --amber: #b45309;                /* Amber (accessible text on light) */
+      --amber-accent: #f59e0b;         /* Amber fill/bar */
+      --amber-soft: #fef3c7;
+      --on-amber-soft: #78350f;
+
+      --secondary: var(--teal);
+      --tertiary: var(--violet);
+      --error: #be123c;
+      --on-error: #ffffff;
+      --error-soft: #ffe4e6;
+
+      --positive: #047857;
+      --positive-soft: #d1fae5;
+      --warning: var(--amber);
+      --focus: var(--electric-blue);
+
+      /* Data series */
+      --data-1: #4338ca;               /* Indigo */
+      --data-2: #0f766e;               /* Teal */
+      --data-3: #1d4ed8;               /* Electric Blue */
+      --data-4: #6d28d9;               /* Violet */
+      --data-5: #d97706;               /* Amber */
+      --data-6: #0284c7;               /* Sky/Cyan-Blue */
+      --data-context: #94a3b8;
+
+      /* Fonts */
+      --font-headline: 'Inter Tight', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-label: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.875rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --headline-tracking: -0.03em;
+      --figure-tracking: -0.025em;
+      --tile-shadow: 0 2px 10px rgba(20, 24, 36, 0.04), 0 1px 3px rgba(20, 24, 36, 0.05);
+      --tile-shadow-hover: 0 12px 28px rgba(67, 56, 202, 0.12);
+      --print-cta-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      --hero-glass: rgba(255, 255, 255, 0.14);
+      --hero-glass-hover: rgba(255, 255, 255, 0.28);
+      --hero-glass-border: rgba(255, 255, 255, 0.32);
+      --hero-gradient: linear-gradient(135deg, var(--primary) 0%, var(--electric-blue) 45%, var(--violet) 100%);
+      --progress-gradient: linear-gradient(90deg, var(--teal) 0%, var(--electric-blue) 50%, var(--violet) 100%);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Privacy Guarantee Banner */
+    .privacy-banner {
+      background: var(--teal-soft);
+      color: var(--on-teal-soft);
+      border: 1px solid var(--teal);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .privacy-banner strong { font-weight: 700; }
+
+    /* Top Header */
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-block: var(--space-xs);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-md);
+      background: var(--hero-gradient);
+      color: var(--on-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--tile-shadow);
+    }
+    .brand-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: var(--headline-tracking);
+      margin: 0;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Step Nav Pills */
+    .stage-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+    }
+    .stage-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .stage-btn:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .stage-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .stage-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Cards / Tiles */
+    .tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--tile-shadow);
+      border: 1px solid var(--outline-variant);
+    }
+    .tile-accent-indigo { border-top: 4px solid var(--primary); }
+    .tile-accent-teal   { border-top: 4px solid var(--teal); }
+    .tile-accent-blue   { border-top: 4px solid var(--electric-blue); }
+    .tile-accent-violet { border-top: 4px solid var(--violet); }
+    .tile-accent-amber  { border-top: 4px solid var(--amber-accent); }
+
+    /* Hero Banner */
+    .hero-panel {
+      background: var(--hero-gradient);
+      color: var(--on-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 700;
+      width: fit-content;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.08;
+      margin: 0;
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      max-width: 65ch;
+      margin: 0;
+      opacity: 0.96;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .text-input, .select-input {
+      min-height: 44px;
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-input { padding-right: var(--space-xl); }
+    .text-input:focus, .select-input:focus {
+      border-color: var(--focus);
+      box-shadow: 0 0 0 3px var(--electric-blue-soft);
+      outline: none;
+    }
+
+    .dual-slider-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 84px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--electric-blue);
+      box-shadow: var(--tile-shadow-hover);
+    }
+    .btn-teal {
+      background: var(--teal);
+      color: var(--on-primary);
+    }
+    .btn-teal:hover:not(:disabled) {
+      background: var(--on-teal-soft);
+      box-shadow: var(--tile-shadow-hover);
+    }
+    .btn-violet {
+      background: var(--violet);
+      color: var(--on-primary);
+    }
+    .btn-violet:hover:not(:disabled) {
+      background: var(--on-violet-soft);
+      box-shadow: var(--tile-shadow-hover);
+    }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.84rem;
+    }
+
+    /* Track Cards */
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .track-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 2px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-md);
+      align-content: space-between;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .track-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--tile-shadow-hover);
+    }
+    .track-card.track-quick { border-top: 6px solid var(--teal); }
+    .track-card.track-full  { border-top: 6px solid var(--violet); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 700;
+      width: fit-content;
+    }
+    .badge-teal   { background: var(--teal-soft); color: var(--on-teal-soft); }
+    .badge-indigo { background: var(--primary-container); color: var(--on-primary-container); }
+    .badge-blue   { background: var(--electric-blue-soft); color: var(--on-electric-blue-soft); }
+    .badge-violet { background: var(--violet-soft); color: var(--on-violet-soft); }
+    .badge-amber  { background: var(--amber-soft); color: var(--on-amber-soft); }
+    .badge-positive { background: var(--positive-soft); color: var(--positive); }
+
+    .feature-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    /* Inline Message Box */
+    .inline-msg {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: none;
+    }
+    .inline-msg.visible { display: block; }
+    .inline-msg.error {
+      background: var(--error-soft);
+      color: var(--error);
+      border-left: 4px solid var(--error);
+    }
+    .inline-msg.info {
+      background: var(--electric-blue-soft);
+      color: var(--on-electric-blue-soft);
+      border-left: 4px solid var(--electric-blue);
+    }
+
+    /* Assessment Section */
+    .progress-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .progress-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--progress-gradient);
+      border-radius: var(--rounded);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .question-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .question-card {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .question-card.unanswered-flag {
+      border-color: var(--error);
+      background: var(--error-soft);
+    }
+    .question-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .question-prompt {
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .question-domain {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    .likert-group {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .likert-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-md);
+      border: 1.5px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      line-height: 1.2;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .likert-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .likert-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .likert-num {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Dashboard Layouts */
+    .dashboard-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-xs);
+      line-height: 1.15;
+    }
+    .section-lede {
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Outcome Summary Header */
+    .outcome-hero {
+      background: var(--hero-gradient);
+      color: var(--on-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .outcome-hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .outcome-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-box {
+      background: var(--hero-glass);
+      border: 1px solid var(--hero-glass-border);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+    }
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      opacity: 0.9;
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: var(--figure-tracking);
+      line-height: 1.1;
+    }
+    .print-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn-print-hero {
+      background: var(--amber-accent);
+      color: var(--on-amber-soft);
+      font-weight: 800;
+      box-shadow: var(--print-cta-shadow);
+    }
+    .btn-print-hero:hover {
+      background: var(--amber-soft);
+      color: var(--on-amber-soft);
+    }
+    .btn-hero-ghost {
+      background: var(--hero-glass);
+      color: var(--on-primary);
+      border: 1px solid var(--hero-glass-border);
+    }
+    .btn-hero-ghost:hover {
+      background: var(--hero-glass-hover);
+    }
+
+    /* Chart & Bars */
+    .hex-wrap {
+      display: grid;
+      place-items: center;
+      min-height: 300px;
+      padding: var(--space-sm) 0;
+    }
+    .riasec-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .riasec-row {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr) 48px;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-md);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .riasec-row:hover, .riasec-row.active-dim {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .bar-track {
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--rounded);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .mono-score {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      font-size: 0.85rem;
+    }
+
+    .ocean-list {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .ocean-item { display: grid; gap: var(--space-xs); }
+    .ocean-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .ocean-note {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .aptitude-chips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .aptitude-chip {
+      background: var(--surface-container);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm);
+      display: grid;
+      gap: 2px;
+    }
+    .aptitude-chip-label { font-size: 0.78rem; color: var(--on-surface-variant); font-weight: 600; }
+    .aptitude-chip-val {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Profession Cards */
+    .filter-bar {
+      display: grid;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cluster-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .pill-filter {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-filter.active {
+      background: var(--electric-blue);
+      border-color: var(--electric-blue);
+      color: var(--on-primary);
+    }
+
+    .careers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .career-card {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: space-between;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .career-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--tile-shadow-hover);
+    }
+    .career-card.shortlisted {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 2px var(--teal-soft);
+    }
+    .career-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .career-title {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .fit-pill {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+    .career-meta-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.85rem;
+    }
+    .career-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Career Detail Inspector */
+    .career-inspector {
+      background: var(--electric-blue-soft);
+      border: 1.5px solid var(--electric-blue);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Action Plan Checklist */
+    .checklist-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded-md);
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--teal);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Shortlist comparison */
+    .shortlist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .shortlist-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      border-left: 4px solid var(--teal);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 2px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+    .attribution-box {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded-md);
+      font-weight: 600;
+      border-left: 4px solid var(--primary);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm) var(--space-md) var(--space-xl); }
+      .likert-group { grid-template-columns: 1fr; }
+      .likert-btn {
+        display: flex;
+        justify-content: space-between;
+        padding-inline: var(--space-md);
+      }
+      .riasec-row { grid-template-columns: 95px minmax(0, 1fr) 44px; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print / Save PDF Styling */
+    .print-only-header { display: none; }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm;
+      }
+      body {
+        background: var(--surface-container-low) !important;
+        color: var(--on-surface) !important;
+        font-size: 10.5pt;
+      }
+      .no-print,
+      .stage-nav,
+      .print-cta-row,
+      .filter-bar,
+      .career-actions,
+      #view-welcome,
+      #view-assessment,
+      #scct-sliders-box,
+      #demo-fill-bar {
+        display: none !important;
+      }
+      .print-only-header {
+        display: block !important;
+        border-bottom: 2px solid var(--primary);
+        padding-bottom: var(--space-sm);
+        margin-bottom: var(--space-md);
+      }
+      .app-shell {
+        max-width: 100%;
+        padding: 0;
+        gap: var(--space-md);
+      }
+      .tile, .outcome-hero, .career-card, .shortlist-card, .attribution-box {
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .outcome-hero {
+        background: var(--primary-container) !important;
+        color: var(--on-primary-container) !important;
+        border: 2px solid var(--primary) !important;
+      }
+      .kpi-box {
+        background: var(--surface-container-low) !important;
+        border: 1px solid var(--outline) !important;
+        color: var(--on-surface) !important;
+      }
+      .careers-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .career-card.print-hide {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Data Privacy Guarantee Banner -->
+    <div class="privacy-banner no-print" role="region" aria-label="Data privacy guarantee">
+      <span>🔒 100% Private &amp; Open Source: No data gets stored on any server. This application runs entirely in your local browser and can be saved to your private computer, phone, or tablet for offline use.</span>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="site-header no-print">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">FutureFit Compass</h1>
+          <p class="brand-sub">Global Adolescent Career Assessment &amp; Person–Job Fit Explorer</p>
+        </div>
+      </div>
+
+      <nav class="stage-nav" aria-label="Assessment workflow">
+        <button type="button" class="stage-btn active" id="nav-welcome" onclick="switchView('welcome')">1. Profile &amp; Track</button>
+        <button type="button" class="stage-btn" id="nav-assessment" onclick="switchView('assessment')" disabled>2. Assessment</button>
+        <button type="button" class="stage-btn" id="nav-dashboard" onclick="switchView('dashboard')" disabled>3. Career Outcomes</button>
+      </nav>
+    </header>
+
+    <!-- Print-only header -->
+    <div class="print-only-header">
+      <h1 style="margin:0; font-size:18pt;">FutureFit Compass — Personalised Career Profile</h1>
+      <p id="print-student-meta" style="margin:4px 0 0; font-size:10.5pt;"></p>
+    </div>
+
+    <!-- =========================================================
+         VIEW 1: WELCOME, STUDENT PROFILE & TRACK SELECTION
+         ========================================================= -->
+    <main id="view-welcome">
+      <section class="hero-panel">
+        <span class="hero-eyebrow">Globally Inclusive · Scientifically Grounded · Local &amp; Private</span>
+        <h2 class="hero-title">Discover careers where your personality, interests, and strengths thrive.</h2>
+        <p class="hero-lede">
+          Designed for teenagers aged 12–19 worldwide across secondary schools, pre-university tracks, and vocational training pathways. Combine Holland’s RIASEC interests with the Big Five (OCEAN) personality model and cognitive self-appraisal to uncover concrete, real-world professions.
+        </p>
+      </section>
+
+      <!-- Student Details Card -->
+      <section class="tile tile-accent-indigo" style="margin-top: var(--space-lg);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <h2 class="section-heading">Step 1: Your Student Profile</h2>
+            <p class="section-lede">Personalise your outcome dashboard and printable career summary PDF.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadSampleProfile()">Load Example Profile (Maya, Age 16)</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="student-name" class="field-label">
+              <span>Student Name</span>
+              <span class="badge badge-indigo">Required</span>
+            </label>
+            <input type="text" id="student-name" class="text-input" maxlength="60" oninput="handleProfileChange()" placeholder="e.g. Aarav Sharma, Sofia Reyes, Liam Chen">
+            <p class="field-hint">Appears on your results dashboard and printable PDF report.</p>
+          </div>
+
+          <div class="field-group">
+            <label for="student-age" class="field-label">
+              <span>Student Age (12–19)</span>
+              <span class="mono-score" id="age-display-badge">16 yrs</span>
+            </label>
+            <div class="dual-slider-row">
+              <input type="range" id="student-age-slider" min="12" max="19" step="1" value="16" aria-label="Student age slider" oninput="syncAgeFromSlider(this.value)">
+              <input type="number" id="student-age" class="text-input" min="12" max="19" value="16" aria-label="Student age numeric input" oninput="syncAgeFromNumber(this.value)">
+            </div>
+            <p class="field-hint">Tailors readiness reflections to early or late adolescence.</p>
+          </div>
+
+          <div class="field-group">
+            <label for="student-stage" class="field-label">
+              <span>Current Educational Stage (Global)</span>
+            </label>
+            <select id="student-stage" class="select-input" onchange="handleProfileChange()">
+              <option value="Lower Secondary / Middle School">Lower Secondary / Middle School (Grades 7–8 / Ages 12–14)</option>
+              <option value="Upper Secondary / High School" selected>Upper Secondary / High School (Grades 9–10 / Ages 14–16)</option>
+              <option value="Senior Secondary / Pre-University">Senior Secondary / Pre-University (Grades 11–12 / Ages 16–19)</option>
+              <option value="Vocational / Dual Apprenticeship Track">Vocational Education &amp; Dual Apprenticeship Track (VET)</option>
+            </select>
+            <p class="field-hint">Inclusive across India, the Americas, Europe, Asia, and Oceania.</p>
+          </div>
+
+          <div class="field-group">
+            <label for="parental-support-slider" class="field-label">
+              <span>Family / Mentor Guidance Level</span>
+              <span class="mono-score" id="support-badge">4 / 5</span>
+            </label>
+            <input type="range" id="parental-support-slider" min="1" max="5" step="1" value="4" oninput="handleSupportSlider(this.value)">
+            <p class="field-hint">1 = Exploring independently · 5 = Active parent/mentor career conversations.</p>
+          </div>
+        </div>
+
+        <div id="welcome-error" class="inline-msg error" role="alert" style="margin-top: var(--space-md);"></div>
+      </section>
+
+      <!-- Track Selection -->
+      <section style="margin-top: var(--space-lg);">
+        <h2 class="section-heading">Step 2: Choose Your Assessment Track</h2>
+        <p class="section-lede" style="margin-bottom: var(--space-md);">Select the depth that fits your available time. Both tracks calculate personalised Person–Job Fit percentages across 20 concrete professions.</p>
+
+        <div class="tracks-grid">
+          <!-- Track 1: Quick 90-Second Screen -->
+          <article class="track-card track-quick">
+            <div style="display:grid; gap:var(--space-sm);">
+              <span class="badge badge-teal">Fast Orientation · 12 Questions · ~90 Seconds</span>
+              <h3 class="section-heading" style="margin:0;">⚡ Quick 90-Second Interest &amp; Aptitude Screen</h3>
+              <p style="margin:0; color:var(--on-surface-variant);">
+                Ideal for classroom workshops or a rapid first pass. Measures all six Holland RIASEC interest domains, four core cognitive aptitudes, and transition self-efficacy.
+              </p>
+              <ul class="feature-list">
+                <li>6 RIASEC vocational interest items (Realistic to Conventional)</li>
+                <li>4 cognitive &amp; skill self-appraisals (Analytical, Numerical, Verbal, Spatial)</li>
+                <li>2 Social Cognitive Career Theory (SCCT) readiness check-ins</li>
+                <li>Instant Person–Job Fit rankings &amp; global subject pathways</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-teal" onclick="startAssessment('quick')">Start ⚡ Quick 90-Second Screen →</button>
+          </article>
+
+          <!-- Track 2: Comprehensive OCEAN + RIASEC -->
+          <article class="track-card track-full">
+            <div style="display:grid; gap:var(--space-sm);">
+              <span class="badge badge-violet">Deep Psychometric Profile · 28 Questions · ~4–5 Mins</span>
+              <h3 class="section-heading" style="margin:0;">🧠 Comprehensive OCEAN (Big Five) + Holland RIASEC Assessment</h3>
+              <p style="margin:0; color:var(--on-surface-variant);">
+                Full dual-framework assessment pairing public-domain IPIP Big Five personality markers with multi-item RIASEC interest scales and workplace adjustment factors.
+              </p>
+              <ul class="feature-list">
+                <li>10 IPIP Big Five (OCEAN) markers across all five broad personality factors</li>
+                <li>12 balanced Holland RIASEC items for high-precision hexagonal scoring</li>
+                <li>4 cognitive &amp; interpersonal aptitude self-ratings</li>
+                <li>2 SCCT coping self-efficacy &amp; realistic work expectations items</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-violet" onclick="startAssessment('comprehensive')">Start 🧠 Comprehensive Assessment →</button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         VIEW 2: INTERACTIVE ASSESSMENT ENGINE
+         ========================================================= -->
+    <main id="view-assessment" class="hidden">
+      <section class="tile tile-accent-blue">
+        <div class="progress-header">
+          <div class="progress-meta">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm);">
+              <span class="badge badge-indigo" id="assess-student-badge">Student</span>
+              <span class="badge badge-blue" id="assess-track-badge">Track</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:var(--space-sm);">
+              <span class="mono-score" id="assess-progress-text">0 / 12 answered (0%)</span>
+              <button type="button" id="demo-fill-bar" class="btn btn-secondary btn-sm" onclick="autoFillCurrentPage()">Quick-Fill Step</button>
+            </div>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="assess-progressbar">
+            <div class="progress-fill" id="assess-progress-fill"></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <h2 class="section-heading" id="assess-section-title" style="margin:0;">Section 1</h2>
+            <span style="font-size:var(--label-size); color:var(--on-surface-variant);" id="assess-page-indicator">Step 1 of 3</span>
+          </div>
+          <p class="section-lede" id="assess-section-desc"></p>
+        </div>
+
+        <div id="assessment-questions" class="question-list" style="margin-top: var(--space-lg);"></div>
+
+        <div id="assess-error" class="inline-msg error" role="alert" style="margin-top: var(--space-md);"></div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); margin-top:var(--space-lg); padding-top:var(--space-md); border-top:1px solid var(--outline-variant);">
+          <button type="button" class="btn btn-secondary" id="btn-assess-prev" onclick="prevAssessmentPage()">← Previous Step</button>
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" onclick="switchView('welcome')">Edit Profile</button>
+            <button type="button" class="btn btn-primary" id="btn-assess-next" onclick="nextAssessmentPage()">Next Step →</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         VIEW 3: PERSONALISED OUTCOME DASHBOARD & CAREER EXPLORER
+         ========================================================= -->
+    <main id="view-dashboard" class="hidden">
+      <!-- Outcome Hero Banner -->
+      <section class="outcome-hero">
+        <div class="outcome-hero-top">
+          <div style="display:grid; gap:var(--space-xs);">
+            <span class="hero-eyebrow" id="dash-track-pill">Assessment Complete</span>
+            <h2 class="hero-title" id="dash-student-heading">Career Fit Dashboard</h2>
+            <p class="hero-lede" id="dash-student-sub">Personalised alignment across personality, vocational interests, and global learning pathways.</p>
+          </div>
+          <div class="print-cta-row">
+            <button type="button" class="btn btn-print-hero" onclick="printSummary()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              Print / Save My Personalized Summary PDF
+            </button>
+            <button type="button" class="btn btn-hero-ghost btn-sm" onclick="exportSummaryText()">Download .TXT Report</button>
+            <button type="button" class="btn btn-hero-ghost btn-sm" onclick="switchView('welcome')">Retake / Switch Track</button>
+          </div>
+        </div>
+
+        <div class="outcome-kpis">
+          <div class="kpi-box">
+            <div class="kpi-label">Top 3-Letter RIASEC Profile</div>
+            <div class="kpi-value" id="kpi-riasec-code">I · A · R</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Strongest Personality Trait</div>
+            <div class="kpi-value" id="kpi-top-trait">Openness</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Top Matched Profession</div>
+            <div class="kpi-value" id="kpi-top-career" style="font-size:1.25rem;">Data Scientist</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Transition Readiness Index</div>
+            <div class="kpi-value" id="kpi-readiness">82%</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reminder Callout -->
+      <div class="attribution-box" style="margin-top: var(--space-lg); border-left-color: var(--teal); background: var(--teal-soft); color: var(--on-teal-soft);">
+        You are not just a 3-letter RIASEC code: Holland’s model is a person–environment guide, not a box. Explore all six interest scores below alongside your personality traits and real-world curiosity.
+      </div>
+
+      <!-- Psychometric Charts: RIASEC Hexagon + OCEAN & Aptitudes -->
+      <section class="dashboard-grid-2" style="margin-top: var(--space-lg);">
+        <!-- Left: Holland RIASEC Hexagon -->
+        <article class="tile tile-accent-indigo">
+          <h3 class="section-heading">Holland RIASEC Interest Hexagon</h3>
+          <p class="section-lede">Click any RIASEC row below to inspect how that vocational environment operates.</p>
+          <div class="hex-wrap" id="riasec-hex-container"></div>
+          <div class="riasec-list" id="riasec-bars-list"></div>
+          <div id="riasec-detail-note" class="career-meta-box" style="margin-top: var(--space-md);"></div>
+        </article>
+
+        <!-- Right: Big Five (OCEAN) & Cognitive Aptitudes -->
+        <article class="tile tile-accent-violet">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <h3 class="section-heading" style="margin:0;">Big Five (OCEAN) &amp; Aptitudes</h3>
+            <span class="badge badge-violet" id="ocean-mode-badge">Measured</span>
+          </div>
+          <p class="section-lede" id="ocean-mode-note">Broad personality dimensions linked to career maturity and workplace congruence.</p>
+          <div class="ocean-list" id="ocean-bars-list"></div>
+
+          <h4 style="font-family:var(--font-headline); font-size:1.05rem; margin: var(--space-lg) 0 var(--space-xs);">Cognitive &amp; Skill Self-Appraisal</h4>
+          <div class="aptitude-chips" id="aptitude-chips-grid"></div>
+        </article>
+      </section>
+
+      <!-- SCCT Interactive Transition & Parental Support Simulator -->
+      <section class="tile tile-accent-amber" style="margin-top: var(--space-lg);" id="scct-section">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <div>
+            <h3 class="section-heading">School-to-Work Readiness &amp; Parental Support Explorer</h3>
+            <p class="section-lede">Based on longitudinal Social Cognitive Career Theory (SCCT) research on adolescents transitioning into post-secondary study and vocational training.</p>
+          </div>
+          <span class="badge badge-amber" id="scct-readiness-badge">Balanced Readiness</span>
+        </div>
+
+        <div id="scct-sliders-box" class="form-grid" style="margin-top: var(--space-md);">
+          <div class="field-group">
+            <label for="sim-efficacy" class="field-label">
+              <span>Coping Self-Efficacy</span>
+              <span class="mono-score" id="sim-efficacy-val">4.0 / 5</span>
+            </label>
+            <input type="range" id="sim-efficacy" min="1" max="5" step="0.5" value="4" oninput="updateScctSimulator()">
+            <p class="field-hint">Confidence in solving obstacles and sticking to career goals.</p>
+          </div>
+          <div class="field-group">
+            <label for="sim-expectations" class="field-label">
+              <span>Realistic Work Expectations</span>
+              <span class="mono-score" id="sim-expectations-val">4.0 / 5</span>
+            </label>
+            <input type="range" id="sim-expectations" min="1" max="5" step="0.5" value="4" oninput="updateScctSimulator()">
+            <p class="field-hint">Clarity on daily duties, highs, and lows of your target field.</p>
+          </div>
+          <div class="field-group">
+            <label for="sim-support" class="field-label">
+              <span>Parental / Mentor Support</span>
+              <span class="mono-score" id="sim-support-val">4.0 / 5</span>
+            </label>
+            <input type="range" id="sim-support" min="1" max="5" step="0.5" value="4" oninput="updateScctSimulator()">
+            <p class="field-hint">Encouragement and co-evaluation without pressuring your choice.</p>
+          </div>
+        </div>
+
+        <div class="career-meta-box" id="scct-insight-box" style="margin-top: var(--space-md); background: var(--amber-soft); color: var(--on-amber-soft);"></div>
+      </section>
+
+      <!-- Concrete Professions Explorer -->
+      <section class="tile tile-accent-teal" style="margin-top: var(--space-lg);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:var(--space-md); margin-bottom:var(--space-md);">
+          <div>
+            <h3 class="section-heading">Top Matched Real-World Professions</h3>
+            <p class="section-lede">Ranked by Person–Job Fit combining your RIASEC interests, Big Five alignment, and cognitive strengths. Shortlist up to 4 careers to compare.</p>
+          </div>
+          <span class="badge badge-teal" id="shortlist-counter-badge">0 / 4 Shortlisted</span>
+        </div>
+
+        <div class="filter-bar no-print">
+          <div class="filter-controls">
+            <div class="field-group" style="flex:1 1 240px;">
+              <label for="career-search" class="field-label">Search professions or subjects</label>
+              <input type="text" id="career-search" class="text-input" placeholder="e.g. Engineer, Analyst, Psychology, Maths" oninput="renderCareersGrid()">
+            </div>
+            <div class="field-group" style="flex:0 1 220px;">
+              <label for="career-sort" class="field-label">Sort results</label>
+              <select id="career-sort" class="select-input" onchange="renderCareersGrid()">
+                <option value="fit">Highest Person–Job Fit (%)</option>
+                <option value="alpha">Alphabetical (A–Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cluster-pills" id="cluster-filter-pills" role="group" aria-label="Filter by career cluster"></div>
+        </div>
+
+        <!-- Inline Detail Inspector -->
+        <div id="career-inspector" class="career-inspector hidden"></div>
+
+        <!-- Careers Grid -->
+        <div class="careers-grid" id="careers-grid"></div>
+      </section>
+
+      <!-- 3-Stage Narrowing Funnel & Action Plan -->
+      <section class="tile tile-accent-blue" style="margin-top: var(--space-lg);">
+        <h3 class="section-heading">3-Stage Career Narrowing Funnel &amp; Action Plan</h3>
+        <p class="section-lede">Move from self-discovery to real-world validation. Your shortlist and checklist save automatically in your local session.</p>
+
+        <h4 style="font-family:var(--font-headline); font-size:1.05rem; margin: var(--space-lg) 0 var(--space-sm);">Stage 2: Shortlisted Professions Side-by-Side</h4>
+        <div id="shortlist-panel"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin: var(--space-lg) 0 var(--space-sm);">
+          <h4 style="font-family:var(--font-headline); font-size:1.05rem; margin:0;">Stage 3: Experiential Validation Checklist</h4>
+          <span class="badge badge-positive" id="checklist-progress-badge">0 / 6 Completed</span>
+        </div>
+        <div class="checklist-grid" id="action-checklist"></div>
+
+        <div class="field-group" style="margin-top: var(--space-md);">
+          <label for="student-goal-note" class="field-label">Personal Next-Step Goal (Included in Print / PDF Summary)</label>
+          <input type="text" id="student-goal-note" class="text-input" maxlength="180" oninput="saveGoalNote(this.value)" placeholder="e.g. Shadow a local civil engineer or build a small Python data project this month">
+        </div>
+      </section>
+
+      <!-- Methodology & Scientific Framework Section -->
+      <section class="tile tile-accent-indigo" style="margin-top: var(--space-lg);" id="methodology-section">
+        <h3 class="section-heading">Scientific Methodology &amp; Frameworks</h3>
+        <p class="section-lede">How FutureFit Compass computes your Person–Job Fit and transition readiness.</p>
+        <div class="dashboard-grid-2" style="margin-top: var(--space-md);">
+          <div>
+            <h4 style="margin:0 0 var(--space-xs); font-family:var(--font-headline);">1. Holland’s RIASEC &amp; Person–Environment Fit</h4>
+            <p style="margin:0; color:var(--on-surface-variant); font-size:0.92rem;">
+              Organises vocational interests into six hexagonal types—Realistic, Investigative, Artistic, Social, Enterprising, and Conventional. Research shows stronger congruence between personal profiles and work environments boosts academic motivation, job satisfaction, and long-term persistence.
+            </p>
+          </div>
+          <div>
+            <h4 style="margin:0 0 var(--space-xs); font-family:var(--font-headline);">2. Big Five (OCEAN) &amp; SCCT Transition Model</h4>
+            <p style="margin:0; color:var(--on-surface-variant); font-size:0.92rem;">
+              Pairs broad personality traits (where Conscientiousness and Openness support career maturity, and Emotional Stability eases decisional doubt) with Social Cognitive Career Theory tracking coping self-efficacy, realistic expectations of work conditions, and constructive parental support.
+            </p>
+          </div>
+        </div>
+        <div class="attribution-box" style="margin-top: var(--space-md);">
+          Built on open scientific frameworks including the public-domain International Personality Item Pool (IPIP) and Holland’s RIASEC / O*NET vocational taxonomy.
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="attribution-box">
+        Built on open scientific frameworks including the public-domain International Personality Item Pool (IPIP) and Holland’s RIASEC / O*NET vocational taxonomy.
+      </div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm); align-items:center;">
+        <span>FutureFit Compass · Designed for educational and vocational exploration alongside parents, teachers, and career counsellors. Not a clinical psychological diagnosis.</span>
+        <button type="button" class="btn btn-secondary btn-sm no-print" id="reset-app-btn" onclick="handleResetApp(this)">Reset All Data</button>
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA CATALOGUES (All strings in backtick literals for safety)
+       ========================================================================= */
+    const RIASEC_META = {
+      R: {
+        code: `R`,
+        name: `Realistic`,
+        short: `Hands-On & Technical`,
+        color: `var(--data-2)`,
+        badge: `badge-teal`,
+        desc: `Enjoys practical, mechanical, engineering, outdoor, or tool-based tasks that yield tangible results.`
+      },
+      I: {
+        code: `I`,
+        name: `Investigative`,
+        short: `Analytical & Scientific`,
+        color: `var(--data-1)`,
+        badge: `badge-indigo`,
+        desc: `Enjoys researching, solving complex maths or science problems, analysing data, and understanding how systems work.`
+      },
+      A: {
+        code: `A`,
+        name: `Artistic`,
+        short: `Creative & Expressive`,
+        color: `var(--data-4)`,
+        badge: `badge-violet`,
+        desc: `Thrives on original design, visual storytelling, writing, architecture, or human-centred creative problem-solving.`
+      },
+      S: {
+        code: `S`,
+        name: `Social`,
+        short: `Helping & Teaching`,
+        color: `var(--data-3)`,
+        badge: `badge-blue`,
+        desc: `Energised by mentoring, educating, counselling, healthcare, and collaborating closely to improve people’s wellbeing.`
+      },
+      E: {
+        code: `E`,
+        name: `Enterprising`,
+        short: `Leading & Persuading`,
+        color: `var(--data-5)`,
+        badge: `badge-amber`,
+        desc: `Enjoys leading teams, pitching ideas, managing projects, entrepreneurship, and driving business or policy impact.`
+      },
+      C: {
+        code: `C`,
+        name: `Conventional`,
+        short: `Organised & Structured`,
+        color: `var(--data-6)`,
+        badge: `badge-blue`,
+        desc: `Values precision, structured systems, financial records, compliance, data accuracy, and reliable planning.`
+      }
+    };
+
+    const OCEAN_META = [
+      { key: `O`, name: `Openness to Experience`, color: `var(--violet)`, note: `Intellectual curiosity, creativity, and readiness to explore novel career paths.` },
+      { key: `C`, name: `Conscientiousness`, color: `var(--teal)`, note: `Organisation, goal persistence, and reliability—key to structured follow-through.` },
+      { key: `E`, name: `Extraversion`, color: `var(--amber-accent)`, note: `Social energy, initiative, and comfort leading or persuading groups.` },
+      { key: `A`, name: `Agreeableness`, color: `var(--electric-blue)`, note: `Empathy, cooperation, and trust—vital in helping and collaborative roles.` },
+      { key: `S`, name: `Emotional Stability`, color: `var(--primary)`, note: `Calm under stress and resilience during uncertain career decisions.` }
+    ];
+
+    const APTITUDE_META = [
+      { key: `analytical`, name: `Analytical & Logic` },
+      { key: `numerical`, name: `Numerical & Data` },
+      { key: `verbal`, name: `Verbal & Communication` },
+      { key: `spatial`, name: `Spatial & Technical` }
+    ];
+
+    /* Quick 90-Second Track (12 Items) */
+    const QUICK_QUESTIONS = [
+      { id: `q1`, section: `Interest Explorer (RIASEC)`, type: `riasec`, dim: `R`, prompt: `I enjoy building, repairing, or working hands-on with tools, hardware, or physical structures.` },
+      { id: `q2`, section: `Interest Explorer (RIASEC)`, type: `riasec`, dim: `I`, prompt: `I enjoy investigating scientific questions, testing hypotheses, or solving complex logic puzzles.` },
+      { id: `q3`, section: `Interest Explorer (RIASEC)`, type: `riasec`, dim: `A`, prompt: `I like designing visuals, writing stories, sketching interfaces, or creating original concepts.` },
+      { id: `q4`, section: `Interest Explorer (RIASEC)`, type: `riasec`, dim: `S`, prompt: `I feel energised when teaching, listening to others, or helping classmates solve personal or learning challenges.` },
+      { id: `q5`, section: `Interest Explorer (RIASEC)`, type: `riasec`, dim: `E`, prompt: `I enjoy leading group projects, persuading people of an idea, or organising small ventures and events.` },
+      { id: `q6`, section: `Interest Explorer (RIASEC)`, type: `riasec`, dim: `C`, prompt: `I prefer working with clear budgets, spreadsheets, schedules, and accurate step-by-step records.` },
+
+      { id: `q7`, section: `Cognitive & Skill Aptitudes`, type: `apt`, dim: `analytical`, prompt: `I am confident breaking down complex problems into logical steps to find root causes.` },
+      { id: `q8`, section: `Cognitive & Skill Aptitudes`, type: `apt`, dim: `numerical`, prompt: `I am comfortable working with numbers, percentages, graphs, or financial calculations.` },
+      { id: `q9`, section: `Cognitive & Skill Aptitudes`, type: `apt`, dim: `verbal`, prompt: `I express my ideas clearly in writing and speaking, and adapt well to different audiences.` },
+      { id: `q10`, section: `Cognitive & Skill Aptitudes`, type: `apt`, dim: `spatial`, prompt: `I can easily visualise 3D objects, technical diagrams, layouts, or how mechanical parts fit together.` },
+
+      { id: `q11`, section: `Decision & Transition Readiness (SCCT)`, type: `scct`, dim: `efficacy`, prompt: `When a school or career goal gets difficult, I can usually find practical ways to overcome obstacles.` },
+      { id: `q12`, section: `Decision & Transition Readiness (SCCT)`, type: `scct`, dim: `expectations`, prompt: `I have a realistic picture of the daily tasks and working conditions in careers that interest me.` }
+    ];
+
+    /* Comprehensive OCEAN + RIASEC Track (28 Items) */
+    const COMPREHENSIVE_QUESTIONS = [
+      /* Part 1: IPIP Big Five (OCEAN) — 10 items (2 per factor) */
+      { id: `c1`, section: `Part 1: Big Five Personality (IPIP Markers)`, type: `ocean`, dim: `O`, prompt: `I have a vivid imagination and love exploring unfamiliar ideas, cultures, or technologies.` },
+      { id: `c2`, section: `Part 1: Big Five Personality (IPIP Markers)`, type: `ocean`, dim: `O`, prompt: `I enjoy tackling abstract theories or creative problems that have more than one right answer.` },
+      { id: `c3`, section: `Part 1: Big Five Personality (IPIP Markers)`, type: `ocean`, dim: `C`, prompt: `I am always prepared, follow through on my study schedules, and pay close attention to details.` },
+      { id: `c4`, section: `Part 1: Big Five Personality (IPIP Markers)`, type: `ocean`, dim: `C`, prompt: `Once I commit to a long-term project, I persist systematically until it is finished properly.` },
+      { id: `c5`, section: `Part 1: Big Five Personality (IPIP Markers)`, type: `ocean`, dim: `E`, prompt: `I feel comfortable starting conversations, speaking up in groups, and energising people around me.` },
+      { id: `c6`, section: `Part 1: Big Five Personality (IPIP Markers)`, type: `ocean`, dim: `E`, prompt: `I thrive in lively, collaborative environments rather than working silently alone all day.` },
+      { id: `c7`, section: `Part 1: Big Five Personality (IPIP Markers)`, type: `ocean`, dim: `A`, prompt: `I genuinely sympathise with others’ feelings and try to make teamwork fair and supportive.` },
+      { id: `c8`, section: `Part 1: Big Five Personality (IPIP Markers)`, type: `ocean`, dim: `A`, prompt: `People trust me to listen patiently and resolve disagreements constructively.` },
+      { id: `c9`, section: `Part 1: Big Five Personality (IPIP Markers)`, type: `ocean`, dim: `S`, prompt: `I stay calm and level-headed even when facing tight exam deadlines or difficult choices.` },
+      { id: `c10`, section: `Part 1: Big Five Personality (IPIP Markers)`, type: `ocean`, dim: `S`, prompt: `I rarely let self-doubt or worry stop me from exploring ambitious options.` },
+
+      /* Part 2: Holland RIASEC — 12 items (2 per type) */
+      { id: `c11`, section: `Part 2: Holland RIASEC Vocational Interests`, type: `riasec`, dim: `R`, prompt: `I enjoy assembling equipment, testing hardware prototypes, or working in labs, workshops, or outdoors.` },
+      { id: `c12`, section: `Part 2: Holland RIASEC Vocational Interests`, type: `riasec`, dim: `R`, prompt: `I prefer practical tasks with visible, concrete outcomes over endless abstract meetings.` },
+      { id: `c13`, section: `Part 2: Holland RIASEC Vocational Interests`, type: `riasec`, dim: `I`, prompt: `I enjoy digging into data, coding logic, or scientific research to uncover how things really work.` },
+      { id: `c14`, section: `Part 2: Holland RIASEC Vocational Interests`, type: `riasec`, dim: `I`, prompt: `Solving challenging maths, science, or diagnostic puzzles gives me genuine satisfaction.` },
+      { id: `c15`, section: `Part 2: Holland RIASEC Vocational Interests`, type: `riasec`, dim: `A`, prompt: `I enjoy designing user interfaces, creating visual media, writing, or reimagining spaces.` },
+      { id: `c16`, section: `Part 2: Holland RIASEC Vocational Interests`, type: `riasec`, dim: `A`, prompt: `I feel stifled by rigid repetition and prefer freedom to express original ideas.` },
+      { id: `c17`, section: `Part 2: Holland RIASEC Vocational Interests`, type: `riasec`, dim: `S`, prompt: `Teaching a concept to someone or supporting a friend’s wellbeing feels deeply meaningful to me.` },
+      { id: `c18`, section: `Part 2: Holland RIASEC Vocational Interests`, type: `riasec`, dim: `S`, prompt: `I want a career centred on human development, health, education, or community impact.` },
+      { id: `c19`, section: `Part 2: Holland RIASEC Vocational Interests`, type: `riasec`, dim: `E`, prompt: `I like taking charge of team strategy, pitching proposals, or negotiating win-win outcomes.` },
+      { id: `c20`, section: `Part 2: Holland RIASEC Vocational Interests`, type: `riasec`, dim: `E`, prompt: `I am motivated by measurable leadership targets, business growth, or influencing decisions.` },
+      { id: `c21`, section: `Part 2: Holland RIASEC Vocational Interests`, type: `riasec`, dim: `C`, prompt: `I enjoy organising financial records, verifying rules, and keeping complex operations error-free.` },
+      { id: `c22`, section: `Part 2: Holland RIASEC Vocational Interests`, type: `riasec`, dim: `C`, prompt: `I work best when expectations, checklists, and analytical standards are clearly structured.` },
+
+      /* Part 3: Aptitudes & SCCT Readiness — 6 items */
+      { id: `c23`, section: `Part 3: Cognitive Aptitudes & Transition Readiness`, type: `apt`, dim: `analytical`, prompt: `I can spot patterns, inconsistencies, and logical flaws quickly in arguments or datasets.` },
+      { id: `c24`, section: `Part 3: Cognitive Aptitudes & Transition Readiness`, type: `apt`, dim: `numerical`, prompt: `Working with ratios, financial statements, statistics, or quantitative models comes naturally to me.` },
+      { id: `c25`, section: `Part 3: Cognitive Aptitudes & Transition Readiness`, type: `apt`, dim: `verbal`, prompt: `I communicate persuasive ideas clearly in essays, presentations, or sensitive conversations.` },
+      { id: `c26`, section: `Part 3: Cognitive Aptitudes & Transition Readiness`, type: `apt`, dim: `spatial`, prompt: `I am good at reading technical blueprints, visualising interfaces, or thinking in 3D space.` },
+      { id: `c27`, section: `Part 3: Cognitive Aptitudes & Transition Readiness`, type: `scct`, dim: `efficacy`, prompt: `I believe I can research post-secondary courses or apprenticeships and adapt if my first plan changes.` },
+      { id: `c28`, section: `Part 3: Cognitive Aptitudes & Transition Readiness`, type: `scct`, dim: `expectations`, prompt: `I understand both the rewarding aspects and day-to-day pressures of the career fields I am considering.` }
+    ];
+
+    /* 20 Concrete Real-World Professions with Global Academic Pathways */
+    const CAREERS_DB = [
+      {
+        id: `software-eng`,
+        title: `Software Engineer`,
+        cluster: `Tech & Data`,
+        code: `I · R · C`,
+        riasec: { R: 62, I: 92, A: 48, S: 38, E: 42, C: 74 },
+        ocean: { O: 82, C: 78, E: 45, A: 55, S: 72 },
+        apt: { analytical: 92, numerical: 80, verbal: 60, spatial: 72 },
+        summary: `Designs, builds, tests, and maintains applications, cloud services, and digital infrastructure.`,
+        subjects: `Mathematics, Computer Science, Physics or Logic`,
+        pathways: `Bachelor’s in Computer Science / Software Engineering, Polytechnic Coding Diploma, or Tech Dual Apprenticeship`,
+        validation: [
+          `Build a small interactive web app or Python script solving a school problem.`,
+          `Read an open-source project’s issue tracker to see how engineers collaborate.`,
+          `Interview a junior developer about code reviews and daily debugging.`
+        ]
+      },
+      {
+        id: `data-scientist`,
+        title: `Data Scientist`,
+        cluster: `Tech & Data`,
+        code: `I · C · R`,
+        riasec: { R: 45, I: 95, A: 42, S: 40, E: 55, C: 82 },
+        ocean: { O: 86, C: 80, E: 48, A: 54, S: 74 },
+        apt: { analytical: 95, numerical: 94, verbal: 68, spatial: 60 },
+        summary: `Analyses complex datasets using statistics and machine learning to uncover patterns and guide decisions.`,
+        subjects: `Advanced Mathematics, Statistics, Computer Science, Economics`,
+        pathways: `Bachelor’s in Data Science, Statistics, or Applied Mathematics; followed by specialised analytics training`,
+        validation: [
+          `Explore a public sports or climate CSV dataset and chart three trends.`,
+          `Complete an introductory SQL or Python notebook exercise.`,
+          `Ask an analyst how they explain technical models to non-technical teams.`
+        ]
+      },
+      {
+        id: `cybersecurity`,
+        title: `Cybersecurity Analyst`,
+        cluster: `Tech & Data`,
+        code: `I · C · R`,
+        riasec: { R: 68, I: 90, A: 30, S: 42, E: 48, C: 85 },
+        ocean: { O: 74, C: 88, E: 46, A: 52, S: 82 },
+        apt: { analytical: 92, numerical: 72, verbal: 65, spatial: 68 },
+        summary: `Protects networks, cloud systems, and organisations from digital threats through monitoring and ethical testing.`,
+        subjects: `Computer Science, Mathematics, Information Technology`,
+        pathways: `Bachelor’s in Cybersecurity or IT, Industry Security Certifications, or Technical VET Networking Track`,
+        validation: [
+          `Try a beginner-friendly legal Capture-The-Flag (CTF) puzzle platform.`,
+          `Audit your own home network security and password hygiene practices.`,
+          `Shadow or speak with an IT security officer about incident response.`
+        ]
+      },
+      {
+        id: `ux-ui-designer`,
+        title: `UX/UI Designer`,
+        cluster: `Design & Media`,
+        code: `A · I · S`,
+        riasec: { R: 40, I: 72, A: 94, S: 74, E: 56, C: 52 },
+        ocean: { O: 92, C: 70, E: 64, A: 76, S: 70 },
+        apt: { analytical: 74, numerical: 48, verbal: 78, spatial: 88 },
+        summary: `Researches user needs and crafts intuitive, accessible digital interfaces and interactive product flows.`,
+        subjects: `Visual Arts / Design, Psychology, Computer Science, Languages`,
+        pathways: `Bachelor’s in Interaction / Product Design, HCI, or Design Studio Portfolio Diploma`,
+        validation: [
+          `Redesign a frustrating screen on an app you use daily and test it with two friends.`,
+          `Create a 3-screen clickable wireframe using free prototyping tools.`,
+          `Read accessibility contrast guidelines and check a school website.`
+        ]
+      },
+      {
+        id: `chartered-accountant`,
+        title: `Chartered Accountant (CA/CPA)`,
+        cluster: `Finance & Business`,
+        code: `C · E · I`,
+        riasec: { R: 32, I: 68, A: 24, S: 52, E: 74, C: 96 },
+        ocean: { O: 52, C: 94, E: 58, A: 62, S: 78 },
+        apt: { analytical: 84, numerical: 94, verbal: 72, spatial: 42 },
+        summary: `Audits financial records, manages taxation, advises organisations on compliance, and ensures fiscal integrity.`,
+        subjects: `Accounting / Commerce, Mathematics, Economics, Business Studies`,
+        pathways: `Bachelor’s in Accounting/Commerce + National CA/CPA/ACCA Professional Qualification & Articleship`,
+        validation: [
+          `Build a clean multi-month budget and cash-flow sheet for a school club.`,
+          `Review an annual company financial report to decode revenue vs. net profit.`,
+          `Speak with a qualified CA/CPA about exam stages and audit seasons.`
+        ]
+      },
+      {
+        id: `financial-analyst`,
+        title: `Financial Analyst`,
+        cluster: `Finance & Business`,
+        code: `C · I · E`,
+        riasec: { R: 30, I: 84, A: 28, S: 45, E: 78, C: 90 },
+        ocean: { O: 66, C: 88, E: 62, A: 54, S: 76 },
+        apt: { analytical: 90, numerical: 95, verbal: 74, spatial: 45 },
+        summary: `Evaluates investment opportunities, market trends, and company performance to guide capital allocation.`,
+        subjects: `Mathematics, Economics, Accounting / Finance, Statistics`,
+        pathways: `Bachelor’s in Finance, Economics, or Quantitative Business; optional CFA / Risk track`,
+        validation: [
+          `Compare two real companies in the same sector using public financial ratios.`,
+          `Practise building a simple 3-year growth forecast in a spreadsheet.`,
+          `Attend an online youth investing or economics webinar.`
+        ]
+      },
+      {
+        id: `bank-manager`,
+        title: `Bank Manager`,
+        cluster: `Finance & Business`,
+        code: `E · C · S`,
+        riasec: { R: 30, I: 58, A: 26, S: 74, E: 90, C: 88 },
+        ocean: { O: 58, C: 88, E: 82, A: 72, S: 80 },
+        apt: { analytical: 78, numerical: 84, verbal: 86, spatial: 40 },
+        summary: `Leads banking teams, oversees branch lending and risk, and builds trusted relationships with families and businesses.`,
+        subjects: `Business Studies, Economics, Mathematics, Communication`,
+        pathways: `Bachelor’s in Finance, Banking, or Business Management + Management Trainee / Banking Apprenticeship`,
+        validation: [
+          `Lead a fundraising or budget committee for a school or community event.`,
+          `Compare savings, credit, and small-business loan terms from local banks.`,
+          `Talk to a branch or relationship manager about balancing targets with ethics.`
+        ]
+      },
+      {
+        id: `civil-mech-eng`,
+        title: `Civil / Mechanical Engineer`,
+        cluster: `Engineering & Built`,
+        code: `R · I · C`,
+        riasec: { R: 92, I: 86, A: 48, S: 42, E: 56, C: 72 },
+        ocean: { O: 72, C: 86, E: 52, A: 56, S: 78 },
+        apt: { analytical: 88, numerical: 88, verbal: 62, spatial: 94 },
+        summary: `Designs and supervises resilient bridges, clean-water systems, renewable machinery, and manufacturing processes.`,
+        subjects: `Physics, Advanced Mathematics, Chemistry, Design & Technology`,
+        pathways: `Bachelor’s in Civil or Mechanical Engineering (B.Eng/B.Tech) or Engineering Polytechnic + Apprenticeship`,
+        validation: [
+          `Design and stress-test a model bridge or mechanism with everyday materials.`,
+          `Try a free introductory 3D CAD tutorial to model a simple bracket.`,
+          `Visit a local infrastructure or manufacturing site through a school tour.`
+        ]
+      },
+      {
+        id: `robotics-eng`,
+        title: `Robotics & Automation Engineer`,
+        cluster: `Engineering & Built`,
+        code: `R · I · A`,
+        riasec: { R: 90, I: 90, A: 58, S: 36, E: 48, C: 66 },
+        ocean: { O: 84, C: 82, E: 48, A: 52, S: 74 },
+        apt: { analytical: 90, numerical: 84, verbal: 58, spatial: 92 },
+        summary: `Integrates sensors, mechanical actuators, and embedded software to build intelligent automated machines.`,
+        subjects: `Physics, Mathematics, Computer Science, Electronics`,
+        pathways: `Bachelor’s in Mechatronics, Robotics, or Electrical Engineering; or Mechatronics VET Apprenticeship`,
+        validation: [
+          `Join a school robotics club or wire a basic microcontroller sensor kit.`,
+          `Break down how an automated warehouse robot senses obstacles.`,
+          `Speak with an automation technician about hardware vs. code debugging.`
+        ]
+      },
+      {
+        id: `clinical-psychologist`,
+        title: `Clinical Psychologist`,
+        cluster: `Health & Psychology`,
+        code: `S · I · A`,
+        riasec: { R: 28, I: 84, A: 58, S: 94, E: 48, C: 56 },
+        ocean: { O: 84, C: 78, E: 64, A: 90, S: 84 },
+        apt: { analytical: 82, numerical: 64, verbal: 92, spatial: 42 },
+        summary: `Assesses emotional and behavioural challenges and delivers evidence-based therapy to support mental wellbeing.`,
+        subjects: `Psychology, Biology, Statistics, Literature / Languages`,
+        pathways: `Bachelor’s in Psychology followed by Master’s/Doctoral Clinical Training & Supervised Residency`,
+        validation: [
+          `Read an evidence-based article on adolescent stress or cognitive biases.`,
+          `Volunteer in peer-mentoring or active-listening student groups.`,
+          `Interview a school counsellor about boundaries, empathy, and research.`
+        ]
+      },
+      {
+        id: `secondary-teacher`,
+        title: `Secondary School Teacher`,
+        cluster: `Education & Policy`,
+        code: `S · A · E`,
+        riasec: { R: 38, I: 66, A: 68, S: 94, E: 70, C: 64 },
+        ocean: { O: 78, C: 80, E: 76, A: 88, S: 76 },
+        apt: { analytical: 72, numerical: 62, verbal: 92, spatial: 56 },
+        summary: `Designs engaging lessons, mentors teenagers aged 12–18, and sparks lifelong curiosity in specialist subjects.`,
+        subjects: `Your Specialist Subject (e.g. Maths, Science, History, Languages) + Social Studies`,
+        pathways: `Bachelor’s in Specialist Subject + Postgraduate Teaching Diploma / Bachelor of Education`,
+        validation: [
+          `Tutor a younger student for two weeks and reflect on what explanations worked.`,
+          `Design a 15-minute interactive mini-lesson on a topic you love.`,
+          `Ask a teacher you admire how they manage classroom energy and marking.`
+        ]
+      },
+      {
+        id: `career-counsellor`,
+        title: `Vocational & Career Counsellor`,
+        cluster: `Education & Policy`,
+        code: `S · E · I`,
+        riasec: { R: 26, I: 70, A: 54, S: 94, E: 74, C: 66 },
+        ocean: { O: 78, C: 76, E: 74, A: 90, S: 80 },
+        apt: { analytical: 74, numerical: 58, verbal: 90, spatial: 40 },
+        summary: `Guides students and adults through psychometric assessments, educational transitions, and career planning.`,
+        subjects: `Psychology, Sociology, Languages, Economics`,
+        pathways: `Bachelor’s in Psychology or Education + Master’s / Postgraduate Certificate in Career Guidance`,
+        validation: [
+          `Compare post-secondary apprenticeship and university routes in your region.`,
+          `Help a friend map their top three skills against real job descriptions.`,
+          `Speak with a guidance counsellor at your school about common teen dilemmas.`
+        ]
+      },
+      {
+        id: `biomedical-scientist`,
+        title: `Biomedical Research Scientist`,
+        cluster: `Health & Psychology`,
+        code: `I · R · C`,
+        riasec: { R: 74, I: 95, A: 36, S: 54, E: 38, C: 76 },
+        ocean: { O: 86, C: 86, E: 42, A: 62, S: 74 },
+        apt: { analytical: 94, numerical: 84, verbal: 72, spatial: 72 },
+        summary: `Conducts laboratory and clinical research to understand diseases, develop diagnostics, and advance medicine.`,
+        subjects: `Biology, Chemistry, Mathematics, Physics`,
+        pathways: `Bachelor’s in Biomedical Science, Biochemistry, or Molecular Biology + Research Master’s/PhD`,
+        validation: [
+          `Design a controlled science fair experiment tracking variables carefully.`,
+          `Read a plain-language summary of a recent clinical trial paper.`,
+          `Ask a biology teacher or lab technician about daily lab safety and precision.`
+        ]
+      },
+      {
+        id: `occupational-therapist`,
+        title: `Occupational Therapist`,
+        cluster: `Health & Psychology`,
+        code: `S · R · A`,
+        riasec: { R: 62, I: 68, A: 62, S: 92, E: 50, C: 58 },
+        ocean: { O: 74, C: 80, E: 70, A: 90, S: 78 },
+        apt: { analytical: 74, numerical: 54, verbal: 84, spatial: 72 },
+        summary: `Helps patients recover or adapt daily living and workplace skills after injury, illness, or disability.`,
+        subjects: `Biology, Psychology, Health Sciences, Physical Education`,
+        pathways: `Bachelor’s or Master’s in Occupational Therapy with Clinical Placements`,
+        validation: [
+          `Research adaptive tools that make kitchens or classrooms accessible.`,
+          `Volunteer in community sport, disability support, or elder-care programmes.`,
+          `Interview a rehabilitation specialist about creative problem-solving.`
+        ]
+      },
+      {
+        id: `management-consultant`,
+        title: `Management Consultant`,
+        cluster: `Finance & Business`,
+        code: `E · I · C`,
+        riasec: { R: 28, I: 82, A: 48, S: 68, E: 92, C: 76 },
+        ocean: { O: 80, C: 84, E: 84, A: 64, S: 82 },
+        apt: { analytical: 92, numerical: 86, verbal: 90, spatial: 52 },
+        summary: `Solves strategic operational and growth problems for organisations using structured analysis and executive workshops.`,
+        subjects: `Economics, Mathematics, Business Studies, History / Writing`,
+        pathways: `Bachelor’s in Economics, Engineering, Business, or Social Sciences + Case-Analysis Internships`,
+        validation: [
+          `Analyse why a local business or school canteen has queues and propose 3 fixes.`,
+          `Practise structuring a 5-slide executive recommendation with clear data.`,
+          `Talk to a project manager about managing client expectations.`
+        ]
+      },
+      {
+        id: `product-manager`,
+        title: `Product Manager`,
+        cluster: `Tech & Data`,
+        code: `E · I · A`,
+        riasec: { R: 40, I: 80, A: 70, S: 72, E: 90, C: 66 },
+        ocean: { O: 84, C: 82, E: 82, A: 72, S: 80 },
+        apt: { analytical: 86, numerical: 76, verbal: 90, spatial: 68 },
+        summary: `Connects engineering, design, and user research to decide what digital products to build and why.`,
+        subjects: `Computer Science, Economics, Design, Communication`,
+        pathways: `Bachelor’s in Computer Science, Business, Design, or Engineering + Product Internships`,
+        validation: [
+          `Write a 1-page feature spec for a school portal improvement with user stories.`,
+          `Interview 5 classmates about what slows down their homework tools.`,
+          `Track how a popular app releases and tests new features.`
+        ]
+      },
+      {
+        id: `sustainability-consultant`,
+        title: `Environmental & Sustainability Consultant`,
+        cluster: `Education & Policy`,
+        code: `I · E · S`,
+        riasec: { R: 64, I: 86, A: 44, S: 72, E: 74, C: 70 },
+        ocean: { O: 84, C: 80, E: 66, A: 78, S: 74 },
+        apt: { analytical: 86, numerical: 78, verbal: 82, spatial: 66 },
+        summary: `Helps governments and companies measure carbon footprints, protect ecosystems, and transition to clean energy.`,
+        subjects: `Environmental Science, Geography, Chemistry, Economics, Maths`,
+        pathways: `Bachelor’s in Environmental Science, Sustainability Engineering, or Climate Policy`,
+        validation: [
+          `Audit your school’s energy or waste streams and estimate annual savings.`,
+          `Explore a regional clean-energy transition report.`,
+          `Speak with a municipal sustainability coordinator.`
+        ]
+      },
+      {
+        id: `urban-planner`,
+        title: `Urban & Regional Planner`,
+        cluster: `Engineering & Built`,
+        code: `I · A · E`,
+        riasec: { R: 58, I: 80, A: 74, S: 70, E: 68, C: 72 },
+        ocean: { O: 84, C: 78, E: 62, A: 74, S: 74 },
+        apt: { analytical: 82, numerical: 72, verbal: 80, spatial: 88 },
+        summary: `Designs sustainable neighbourhoods, public transit networks, green parks, and housing policies for growing cities.`,
+        subjects: `Geography, Mathematics, Art / Design, Economics / Civics`,
+        pathways: `Bachelor’s or Master’s in Urban Planning, Architecture, or Geography & GIS`,
+        validation: [
+          `Map safe walking and cycling routes around your neighbourhood.`,
+          `Attend a local city council public consultation on a new transit or park plan.`,
+          `Try a free GIS or map-layering exercise.`
+        ]
+      },
+      {
+        id: `digital-strategist`,
+        title: `Digital Media & Marketing Strategist`,
+        cluster: `Design & Media`,
+        code: `A · E · S`,
+        riasec: { R: 28, I: 62, A: 86, S: 72, E: 88, C: 58 },
+        ocean: { O: 86, C: 70, E: 84, A: 70, S: 72 },
+        apt: { analytical: 72, numerical: 66, verbal: 90, spatial: 72 },
+        summary: `Combines creative storytelling with audience analytics to launch campaigns for brands, nonprofits, or cultural institutions.`,
+        subjects: `Languages / Media Studies, Business Studies, Art / Design, Statistics`,
+        pathways: `Bachelor’s in Communications, Marketing, or Digital Media; or Creative Industry Apprenticeship`,
+        validation: [
+          `Run a small awareness campaign for a school club and track engagement metrics.`,
+          `Analyse three successful campaign stories to see why audiences cared.`,
+          `Practise writing sharp headlines and visual storyboards.`
+        ]
+      },
+      {
+        id: `supply-chain-analyst`,
+        title: `Supply Chain & Operations Analyst`,
+        cluster: `Engineering & Built`,
+        code: `C · I · E`,
+        riasec: { R: 58, I: 78, A: 26, S: 54, E: 74, C: 90 },
+        ocean: { O: 62, C: 90, E: 64, A: 62, S: 78 },
+        apt: { analytical: 88, numerical: 88, verbal: 72, spatial: 70 },
+        summary: `Optimises global logistics, inventory, and manufacturing schedules so goods arrive reliably and sustainably.`,
+        subjects: `Mathematics, Economics, Geography, Business / Operations`,
+        pathways: `Bachelor’s in Supply Chain Management, Industrial Engineering, or Logistics VET Track`,
+        validation: [
+          `Map every step a smartphone or textbook takes from raw materials to your desk.`,
+          `Solve a scheduling puzzle minimising wait times for a school event.`,
+          `Interview a logistics coordinator about handling supply disruptions.`
+        ]
+      }
+    ];
+
+    const ACTION_STEPS_META = [
+      { id: `act-1`, stage: `Stage 1 · Self-Discovery`, text: `Complete your assessment and review all six RIASEC scores (not only your top 3 letters).` },
+      { id: `act-2`, stage: `Stage 2 · Cluster Filtering`, text: `Shortlist 2–4 concrete professions above to compare subjects and work environments.` },
+      { id: `act-3`, stage: `Stage 3 · Field Research`, text: `Review real day-to-day responsibilities and entry pathways for your top 2 choices.` },
+      { id: `act-4`, stage: `Stage 3 · Professional Conversation`, text: `Talk with 1 working professional, teacher, or parent/mentor about realistic highs and lows.` },
+      { id: `act-5`, stage: `Stage 3 · Micro-Project`, text: `Complete one 2-hour hands-on taster project or job-shadowing inquiry from your top match.` },
+      { id: `act-6`, stage: `Stage 3 · Academic Alignment`, text: `Confirm next term’s secondary subjects or vocational/pre-university prerequisites.` }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE
+       ========================================================================= */
+    const DEFAULT_STATE = {
+      view: `welcome`,
+      profile: {
+        name: ``,
+        age: 16,
+        stage: `Upper Secondary / High School`,
+        parentalSupport: 4
+      },
+      track: `quick`,
+      assessmentPage: 0,
+      answers: {},
+      scores: null,
+      scctSim: {
+        efficacy: 4,
+        expectations: 4,
+        support: 4
+      },
+      selectedRiasecDim: `I`,
+      activeCluster: `All`,
+      inspectedCareerId: null,
+      shortlist: [],
+      checklist: {
+        'act-1': false,
+        'act-2': false,
+        'act-3': false,
+        'act-4': false,
+        'act-5': false,
+        'act-6': false
+      },
+      goalNote: ``
+    };
+
+    let appState = cloneObj(DEFAULT_STATE);
+
+    function cloneObj(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    /* =========================================================================
+       PERSISTENCE VIA NOTEBOOK SHIM API
+       ========================================================================= */
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        /* Fail silently in offline standalone browser mode */
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(cloneObj(DEFAULT_STATE), saved);
+            if (!appState.profile) appState.profile = cloneObj(DEFAULT_STATE.profile);
+            if (!appState.checklist) appState.checklist = cloneObj(DEFAULT_STATE.checklist);
+            if (!appState.scctSim) appState.scctSim = cloneObj(DEFAULT_STATE.scctSim);
+            if (!Array.isArray(appState.shortlist)) appState.shortlist = [];
+          }
+        }
+      } catch (e) {
+        /* Proceed with default state if shim unavailable offline */
+      }
+
+      syncProfileInputsFromState();
+      renderClusterFilterPills();
+
+      if (appState.scores && appState.view === `dashboard`) {
+        renderDashboard();
+        switchView(`dashboard`, true);
+      } else if (appState.view === `assessment` && Object.keys(appState.answers).length > 0) {
+        renderAssessmentPage();
+        switchView(`assessment`, true);
+      } else {
+        switchView(`welcome`, true);
+      }
+
+      updateNavButtons();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        /* Ignore outside host */
+      }
+    }
+
+    /* =========================================================================
+       WELCOME & PROFILE HANDLERS
+       ========================================================================= */
+    function syncProfileInputsFromState() {
+      const nameEl = document.getElementById(`student-name`);
+      const ageEl = document.getElementById(`student-age`);
+      const ageSlider = document.getElementById(`student-age-slider`);
+      const ageBadge = document.getElementById(`age-display-badge`);
+      const stageEl = document.getElementById(`student-stage`);
+      const supportSlider = document.getElementById(`parental-support-slider`);
+      const supportBadge = document.getElementById(`support-badge`);
+      const goalEl = document.getElementById(`student-goal-note`);
+
+      if (nameEl) nameEl.value = appState.profile.name || ``;
+      const ageVal = clampInt(appState.profile.age || 16, 12, 19);
+      if (ageEl) ageEl.value = ageVal;
+      if (ageSlider) ageSlider.value = ageVal;
+      if (ageBadge) ageBadge.textContent = `${ageVal} yrs`;
+      if (stageEl && appState.profile.stage) stageEl.value = appState.profile.stage;
+      const supVal = clampInt(appState.profile.parentalSupport || 4, 1, 5);
+      if (supportSlider) supportSlider.value = supVal;
+      if (supportBadge) supportBadge.textContent = `${supVal} / 5`;
+      if (goalEl) goalEl.value = appState.goalNote || ``;
+    }
+
+    function clampInt(val, min, max) {
+      const n = parseInt(val, 10);
+      if (isNaN(n)) return min;
+      return Math.max(min, Math.min(max, n));
+    }
+
+    function syncAgeFromSlider(val) {
+      const age = clampInt(val, 12, 19);
+      const ageEl = document.getElementById(`student-age`);
+      const ageBadge = document.getElementById(`age-display-badge`);
+      if (ageEl) ageEl.value = age;
+      if (ageBadge) ageBadge.textContent = `${age} yrs`;
+      appState.profile.age = age;
+      persistState();
+    }
+
+    function syncAgeFromNumber(val) {
+      const parsed = parseInt(val, 10);
+      const age = isNaN(parsed) ? 16 : Math.max(12, Math.min(19, parsed));
+      const ageSlider = document.getElementById(`student-age-slider`);
+      const ageBadge = document.getElementById(`age-display-badge`);
+      if (ageSlider) ageSlider.value = age;
+      if (ageBadge) ageBadge.textContent = `${age} yrs`;
+      appState.profile.age = age;
+      persistState();
+    }
+
+    function handleSupportSlider(val) {
+      const sup = clampInt(val, 1, 5);
+      const badge = document.getElementById(`support-badge`);
+      if (badge) badge.textContent = `${sup} / 5`;
+      appState.profile.parentalSupport = sup;
+      appState.scctSim.support = sup;
+      persistState();
+    }
+
+    function handleProfileChange() {
+      const nameEl = document.getElementById(`student-name`);
+      const stageEl = document.getElementById(`student-stage`);
+      const errEl = document.getElementById(`welcome-error`);
+      if (nameEl) appState.profile.name = nameEl.value.trim();
+      if (stageEl) appState.profile.stage = stageEl.value;
+      if (errEl && appState.profile.name.length > 0) {
+        errEl.classList.remove(`visible`);
+      }
+      persistState();
+    }
+
+    function validateProfile() {
+      handleProfileChange();
+      const ageEl = document.getElementById(`student-age`);
+      if (ageEl) {
+        appState.profile.age = clampInt(ageEl.value, 12, 19);
+        ageEl.value = appState.profile.age;
+      }
+      const errEl = document.getElementById(`welcome-error`);
+      if (!appState.profile.name || appState.profile.name.length < 1) {
+        if (errEl) {
+          errEl.textContent = `Please enter your Student Name above so we can personalise your outcome dashboard and printable PDF summary.`;
+          errEl.classList.add(`visible`);
+        }
+        const nameEl = document.getElementById(`student-name`);
+        if (nameEl) nameEl.focus();
+        return false;
+      }
+      if (errEl) errEl.classList.remove(`visible`);
+      return true;
+    }
+
+    function loadSampleProfile() {
+      appState.profile = {
+        name: `Maya Patel`,
+        age: 16,
+        stage: `Upper Secondary / High School`,
+        parentalSupport: 4
+      };
+      appState.track = `comprehensive`;
+      appState.answers = {};
+      /* Populate realistic investigative/artistic/conventional lean */
+      const sampleMap = {
+        c1: 5, c2: 5, c3: 4, c4: 4, c5: 3, c6: 3, c7: 4, c8: 4, c9: 4, c10: 4,
+        c11: 3, c12: 4, c13: 5, c14: 5, c15: 4, c16: 4, c17: 4, c18: 3, c19: 3, c20: 3, c21: 4, c22: 4,
+        c23: 5, c24: 4, c25: 4, c26: 4, c27: 4, c28: 4
+      };
+      appState.answers = sampleMap;
+      appState.scores = computeProfileScores(`comprehensive`, sampleMap);
+      appState.scctSim = {
+        efficacy: appState.scores.scct.efficacy,
+        expectations: appState.scores.scct.expectations,
+        support: appState.profile.parentalSupport
+      };
+      appState.shortlist = [`data-scientist`, `ux-ui-designer`];
+      appState.checklist = {
+        'act-1': true,
+        'act-2': true,
+        'act-3': false,
+        'act-4': false,
+        'act-5': false,
+        'act-6': false
+      };
+      appState.goalNote = `Build a small climate data chart in Python and ask an alumna about UX research.`;
+      syncProfileInputsFromState();
+      renderDashboard();
+      switchView(`dashboard`);
+      persistState();
+    }
+
+    /* =========================================================================
+       ASSESSMENT ENGINE
+       ========================================================================= */
+    function getQuestionsForTrack(track) {
+      return track === `comprehensive` ? COMPREHENSIVE_QUESTIONS : QUICK_QUESTIONS;
+    }
+
+    function getPagesForTrack(track) {
+      const qs = getQuestionsForTrack(track);
+      const groups = [];
+      const seen = {};
+      qs.forEach(function (q) {
+        if (!seen[q.section]) {
+          seen[q.section] = { title: q.section, items: [] };
+          groups.push(seen[q.section]);
+        }
+        seen[q.section].items.push(q);
+      });
+      return groups;
+    }
+
+    function startAssessment(track) {
+      if (!validateProfile()) return;
+      if (appState.track !== track) {
+        appState.answers = {};
+        appState.scores = null;
+      }
+      appState.track = track;
+      appState.assessmentPage = 0;
+      renderAssessmentPage();
+      switchView(`assessment`);
+      persistState();
+    }
+
+    function renderAssessmentPage() {
+      const pages = getPagesForTrack(appState.track);
+      if (appState.assessmentPage >= pages.length) appState.assessmentPage = pages.length - 1;
+      if (appState.assessmentPage < 0) appState.assessmentPage = 0;
+
+      const current = pages[appState.assessmentPage];
+      const allQs = getQuestionsForTrack(appState.track);
+      const answeredCount = allQs.filter(function (q) { return typeof appState.answers[q.id] === `number`; }).length;
+      const pct = Math.round((answeredCount / allQs.length) * 100);
+
+      const sBadge = document.getElementById(`assess-student-badge`);
+      const tBadge = document.getElementById(`assess-track-badge`);
+      const pText = document.getElementById(`assess-progress-text`);
+      const pFill = document.getElementById(`assess-progress-fill`);
+      const pBar = document.getElementById(`assess-progressbar`);
+      const secTitle = document.getElementById(`assess-section-title`);
+      const secDesc = document.getElementById(`assess-section-desc`);
+      const pageInd = document.getElementById(`assess-page-indicator`);
+      const qWrap = document.getElementById(`assessment-questions`);
+      const prevBtn = document.getElementById(`btn-assess-prev`);
+      const nextBtn = document.getElementById(`btn-assess-next`);
+      const errEl = document.getElementById(`assess-error`);
+
+      if (sBadge) sBadge.textContent = `${appState.profile.name} · Age ${appState.profile.age}`;
+      if (tBadge) {
+        tBadge.textContent = appState.track === `comprehensive`
+          ? `🧠 Comprehensive OCEAN + RIASEC`
+          : `⚡ Quick 90-Second Screen`;
+      }
+      if (pText) pText.textContent = `${answeredCount} / ${allQs.length} answered (${pct}%)`;
+      if (pFill) pFill.style.width = `${pct}%`;
+      if (pBar) pBar.setAttribute(`aria-valuenow`, String(pct));
+      if (secTitle) secTitle.textContent = current.title;
+      if (pageInd) pageInd.textContent = `Step ${appState.assessmentPage + 1} of ${pages.length}`;
+      if (secDesc) {
+        secDesc.textContent = `Rate each statement honestly from 1 (Strongly Disagree) to 5 (Strongly Agree). There are no right or wrong answers.`;
+      }
+      if (errEl) errEl.classList.remove(`visible`);
+
+      if (prevBtn) prevBtn.disabled = appState.assessmentPage === 0;
+      if (nextBtn) {
+        nextBtn.textContent = appState.assessmentPage === pages.length - 1
+          ? `Generate My Career Profile →`
+          : `Next Step →`;
+      }
+
+      const labels = [
+        { val: 1, text: `Strongly Disagree` },
+        { val: 2, text: `Disagree` },
+        { val: 3, text: `Neutral` },
+        { val: 4, text: `Agree` },
+        { val: 5, text: `Strongly Agree` }
+      ];
+
+      if (qWrap) {
+        qWrap.innerHTML = current.items.map(function (q, idx) {
+          const chosen = appState.answers[q.id];
+          const buttonsHtml = labels.map(function (lb) {
+            const selClass = chosen === lb.val ? ` selected` : ``;
+            return `<button type="button" class="likert-btn${selClass}" aria-pressed="${chosen === lb.val}" onclick="selectAnswer('${q.id}', ${lb.val})">
+              <span class="likert-num">${lb.val}</span>
+              <span>${lb.text}</span>
+            </button>`;
+          }).join(``);
+
+          const tagLabel = q.type === `riasec`
+            ? `RIASEC · ${RIASEC_META[q.dim].name}`
+            : (q.type === `ocean` ? `Big Five · ${q.dim}` : `Appraisal`);
+
+          return `<div class="question-card" id="qcard-${q.id}">
+            <div class="question-head">
+              <p class="question-prompt">${idx + 1}. ${escapeHtml(q.prompt)}</p>
+              <span class="question-domain">${tagLabel}</span>
+            </div>
+            <div class="likert-group" role="group" aria-label="Rating for question ${idx + 1}">
+              ${buttonsHtml}
+            </div>
+          </div>`;
+        }).join(``);
+      }
+    }
+
+    function selectAnswer(qId, val) {
+      appState.answers[qId] = val;
+      const card = document.getElementById(`qcard-${qId}`);
+      if (card) card.classList.remove(`unanswered-flag`);
+      renderAssessmentPage();
+      persistState();
+    }
+
+    function autoFillCurrentPage() {
+      const pages = getPagesForTrack(appState.track);
+      const current = pages[appState.assessmentPage];
+      current.items.forEach(function (q, idx) {
+        if (typeof appState.answers[q.id] !== `number`) {
+          const presetVals = [4, 5, 3, 4, 2, 4];
+          appState.answers[q.id] = presetVals[idx % presetVals.length];
+        }
+      });
+      renderAssessmentPage();
+      persistState();
+    }
+
+    function prevAssessmentPage() {
+      if (appState.assessmentPage > 0) {
+        appState.assessmentPage -= 1;
+        renderAssessmentPage();
+        persistState();
+        window.scrollTo({ top: 0, behavior: `smooth` });
+      }
+    }
+
+    function nextAssessmentPage() {
+      const pages = getPagesForTrack(appState.track);
+      const current = pages[appState.assessmentPage];
+      const missing = current.items.filter(function (q) { return typeof appState.answers[q.id] !== `number`; });
+      const errEl = document.getElementById(`assess-error`);
+
+      if (missing.length > 0) {
+        missing.forEach(function (q) {
+          const card = document.getElementById(`qcard-${q.id}`);
+          if (card) card.classList.add(`unanswered-flag`);
+        });
+        if (errEl) {
+          errEl.textContent = `Please select a 1–5 rating for all ${missing.length} highlighted question(s) in this step before continuing.`;
+          errEl.classList.add(`visible`);
+        }
+        return;
+      }
+
+      if (appState.assessmentPage < pages.length - 1) {
+        appState.assessmentPage += 1;
+        renderAssessmentPage();
+        persistState();
+        window.scrollTo({ top: 0, behavior: `smooth` });
+      } else {
+        /* Finalise Assessment */
+        appState.scores = computeProfileScores(appState.track, appState.answers);
+        appState.scctSim = {
+          efficacy: appState.scores.scct.efficacy,
+          expectations: appState.scores.scct.expectations,
+          support: appState.profile.parentalSupport
+        };
+        appState.checklist[`act-1`] = true;
+        renderDashboard();
+        switchView(`dashboard`);
+        persistState();
+        window.scrollTo({ top: 0, behavior: `smooth` });
+      }
+    }
+
+    /* =========================================================================
+       PSYCHOMETRIC SCORING & PERSON-JOB FIT ENGINE
+       ========================================================================= */
+    function toPct(avg1to5) {
+      return Math.round(((avg1to5 - 1) / 4) * 80 + 20);
+    }
+
+    function computeProfileScores(track, answers) {
+      const qs = getQuestionsForTrack(track);
+      const buckets = {
+        riasec: { R: [], I: [], A: [], S: [], E: [], C: [] },
+        ocean: { O: [], C: [], E: [], A: [], S: [] },
+        apt: { analytical: [], numerical: [], verbal: [], spatial: [] },
+        scct: { efficacy: [], expectations: [] }
+      };
+
+      qs.forEach(function (q) {
+        const val = typeof answers[q.id] === `number` ? answers[q.id] : 3;
+        if (buckets[q.type] && buckets[q.type][q.dim]) {
+          buckets[q.type][q.dim].push(val);
+        }
+      });
+
+      function avg(arr) {
+        if (!arr || arr.length === 0) return 3;
+        return arr.reduce(function (a, b) { return a + b; }, 0) / arr.length;
+      }
+
+      const riasec = {
+        R: toPct(avg(buckets.riasec.R)),
+        I: toPct(avg(buckets.riasec.I)),
+        A: toPct(avg(buckets.riasec.A)),
+        S: toPct(avg(buckets.riasec.S)),
+        E: toPct(avg(buckets.riasec.E)),
+        C: toPct(avg(buckets.riasec.C))
+      };
+
+      let ocean;
+      let oceanMeasured = true;
+      if (track === `comprehensive`) {
+        ocean = {
+          O: toPct(avg(buckets.ocean.O)),
+          C: toPct(avg(buckets.ocean.C)),
+          E: toPct(avg(buckets.ocean.E)),
+          A: toPct(avg(buckets.ocean.A)),
+          S: toPct(avg(buckets.ocean.S))
+        };
+      } else {
+        /* Quick screen estimates Big Five via empirical RIASEC-OCEAN correlations (Hurtado Rúa et al., 2019; PMC9819525) */
+        oceanMeasured = false;
+        ocean = {
+          O: Math.round(0.55 * riasec.A + 0.45 * riasec.I),
+          C: Math.round(0.5 * riasec.C + 0.3 * riasec.R + 0.2 * riasec.E),
+          E: Math.round(0.55 * riasec.E + 0.45 * riasec.S),
+          A: Math.round(0.65 * riasec.S + 0.35 * ((riasec.A + riasec.C) / 2)),
+          S: Math.round(45 + 0.45 * toPct(avg(buckets.scct.efficacy)))
+        };
+      }
+
+      const apt = {
+        analytical: toPct(avg(buckets.apt.analytical)),
+        numerical: toPct(avg(buckets.apt.numerical)),
+        verbal: toPct(avg(buckets.apt.verbal)),
+        spatial: toPct(avg(buckets.apt.spatial))
+      };
+
+      const scct = {
+        efficacy: Number(avg(buckets.scct.efficacy).toFixed(1)),
+        expectations: Number(avg(buckets.scct.expectations).toFixed(1))
+      };
+
+      const sortedRiasec = Object.keys(riasec).sort(function (a, b) { return riasec[b] - riasec[a]; });
+      const topCode = sortedRiasec.slice(0, 3).join(` · `);
+
+      const sortedOcean = Object.keys(ocean).sort(function (a, b) { return ocean[b] - ocean[a]; });
+      const topTraitKey = sortedOcean[0];
+      const topTraitName = OCEAN_META.find(function (m) { return m.key === topTraitKey; }).name;
+
+      return {
+        track: track,
+        riasec: riasec,
+        ocean: ocean,
+        oceanMeasured: oceanMeasured,
+        apt: apt,
+        scct: scct,
+        topCode: topCode,
+        topDim: sortedRiasec[0],
+        topTraitName: topTraitName
+      };
+    }
+
+    function computeCareerFit(career, scores) {
+      /* Weighted similarity across RIASEC (55%), OCEAN (25%), and Aptitudes (20%) */
+      function simVec(userObj, targetObj, keys) {
+        let diffSum = 0;
+        keys.forEach(function (k) {
+          diffSum += Math.abs((userObj[k] || 50) - (targetObj[k] || 50));
+        });
+        const meanDiff = diffSum / keys.length;
+        return Math.max(0, 100 - meanDiff * 1.15);
+      }
+
+      const rSim = simVec(scores.riasec, career.riasec, [`R`, `I`, `A`, `S`, `E`, `C`]);
+      const oSim = simVec(scores.ocean, career.ocean, [`O`, `C`, `E`, `A`, `S`]);
+      const aSim = simVec(scores.apt, career.apt, [`analytical`, `numerical`, `verbal`, `spatial`]);
+
+      const raw = 0.55 * rSim + 0.25 * oSim + 0.20 * aSim;
+      return Math.max(38, Math.min(98, Math.round(raw)));
+    }
+
+    /* =========================================================================
+       DASHBOARD RENDERING
+       ========================================================================= */
+    function renderDashboard() {
+      if (!appState.scores) return;
+      const sc = appState.scores;
+
+      const sortedCareers = CAREERS_DB.map(function (c) {
+        return Object.assign({}, c, { fit: computeCareerFit(c, sc) });
+      }).sort(function (a, b) { return b.fit - a.fit; });
+
+      /* Hero & Print Header */
+      const nameStr = appState.profile.name || `Student`;
+      const ageStr = appState.profile.age || 16;
+      const stageStr = appState.profile.stage || `Secondary School`;
+
+      const headingEl = document.getElementById(`dash-student-heading`);
+      const subEl = document.getElementById(`dash-student-sub`);
+      const pillEl = document.getElementById(`dash-track-pill`);
+      const printMeta = document.getElementById(`print-student-meta`);
+
+      if (headingEl) headingEl.textContent = `${nameStr} (Age ${ageStr}) — Your FutureFit Career Profile`;
+      if (subEl) subEl.textContent = `${stageStr} · Personalised Person–Job Fit across 20 real-world professions and global study routes.`;
+      if (pillEl) {
+        pillEl.textContent = sc.track === `comprehensive`
+          ? `🧠 Comprehensive OCEAN + RIASEC Complete`
+          : `⚡ Quick 90-Second Screen Complete`;
+      }
+      if (printMeta) {
+        const today = new Date().toLocaleDateString(`en-GB`, { day: `numeric`, month: `short`, year: `numeric` });
+        printMeta.textContent = `Student: ${nameStr} · Age: ${ageStr} · Stage: ${stageStr} · Generated: ${today}`;
+      }
+
+      /* KPIs */
+      const kpiCode = document.getElementById(`kpi-riasec-code`);
+      const kpiTrait = document.getElementById(`kpi-top-trait`);
+      const kpiCareer = document.getElementById(`kpi-top-career`);
+      if (kpiCode) kpiCode.textContent = sc.topCode;
+      if (kpiTrait) kpiTrait.textContent = sc.topTraitName;
+      if (kpiCareer && sortedCareers[0]) kpiCareer.textContent = `${sortedCareers[0].title} (${sortedCareers[0].fit}%)`;
+
+      /* RIASEC Hexagon & Bars */
+      if (!appState.selectedRiasecDim) appState.selectedRiasecDim = sc.topDim;
+      renderRiasecHexagon(sc.riasec);
+      renderRiasecBars(sc.riasec);
+
+      /* OCEAN & Aptitudes */
+      renderOceanAndAptitudes(sc);
+
+      /* SCCT Simulator */
+      const effSlider = document.getElementById(`sim-efficacy`);
+      const expSlider = document.getElementById(`sim-expectations`);
+      const supSlider = document.getElementById(`sim-support`);
+      if (effSlider) effSlider.value = appState.scctSim.efficacy;
+      if (expSlider) expSlider.value = appState.scctSim.expectations;
+      if (supSlider) supSlider.value = appState.scctSim.support;
+      updateScctSimulator(true);
+
+      /* Careers Grid & Funnel */
+      renderCareersGrid();
+      renderShortlistPanel();
+      renderActionChecklist();
+    }
+
+    function renderRiasecHexagon(riasec) {
+      const container = document.getElementById(`riasec-hex-container`);
+      if (!container) return;
+
+      const order = [`R`, `I`, `A`, `S`, `E`, `C`];
+      const cx = 160;
+      const cy = 145;
+      const maxR = 96;
+
+      function pt(index, pct) {
+        const angle = (-90 + index * 60) * (Math.PI / 180);
+        const r = (pct / 100) * maxR;
+        return {
+          x: (cx + r * Math.cos(angle)).toFixed(1),
+          y: (cy + r * Math.sin(angle)).toFixed(1)
+        };
+      }
+
+      const rings = [20, 40, 60, 80, 100].map(function (lvl) {
+        const pts = order.map(function (_, i) {
+          const p = pt(i, lvl);
+          return `${p.x},${p.y}`;
+        }).join(` `);
+        return `<polygon points="${pts}" fill="none" stroke="var(--outline-variant)" stroke-width="1" />`;
+      }).join(``);
+
+      const axes = order.map(function (key, i) {
+        const p = pt(i, 100);
+        const lp = pt(i, 122);
+        const meta = RIASEC_META[key];
+        return `<line x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}" stroke="var(--outline-variant)" stroke-width="1" />
+          <text x="${lp.x}" y="${lp.y}" text-anchor="middle" dominant-baseline="middle" fill="var(--on-surface)" font-size="11.5" font-weight="700" font-family="var(--font-headline)">${meta.code} (${riasec[key]}%)</text>`;
+      }).join(``);
+
+      const dataPts = order.map(function (key, i) {
+        const p = pt(i, riasec[key]);
+        return `${p.x},${p.y}`;
+      }).join(` `);
+
+      const dots = order.map(function (key, i) {
+        const p = pt(i, riasec[key]);
+        const meta = RIASEC_META[key];
+        return `<circle cx="${p.x}" cy="${p.y}" r="5.5" fill="${meta.color}" stroke="var(--surface-container-low)" stroke-width="2" />`;
+      }).join(``);
+
+      container.innerHTML = `<svg viewBox="0 0 320 290" width="100%" style="max-width:340px;" role="img" aria-label="Holland RIASEC Hexagon Chart showing ${order.map(function (k) { return RIASEC_META[k].name + ' ' + riasec[k] + ' percent'; }).join(', ')}">
+        ${rings}
+        ${axes}
+        <polygon points="${dataPts}" fill="var(--primary)" fill-opacity="0.22" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round" />
+        ${dots}
+      </svg>`;
+    }
+
+    function renderRiasecBars(riasec) {
+      const list = document.getElementById(`riasec-bars-list`);
+      const detail = document.getElementById(`riasec-detail-note`);
+      if (!list) return;
+
+      const order = [`R`, `I`, `A`, `S`, `E`, `C`];
+      list.innerHTML = order.map(function (k) {
+        const meta = RIASEC_META[k];
+        const activeClass = appState.selectedRiasecDim === k ? ` active-dim` : ``;
+        return `<div class="riasec-row${activeClass}" role="button" tabindex="0" onclick="selectRiasecDim('${k}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectRiasecDim('${k}');}">
+          <span style="font-weight:600;">${meta.code} · ${meta.name}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${riasec[k]}%; background:${meta.color};"></div></div>
+          <span class="mono-score">${riasec[k]}%</span>
+        </div>`;
+      }).join(``);
+
+      if (detail) {
+        const selMeta = RIASEC_META[appState.selectedRiasecDim] || RIASEC_META.I;
+        detail.innerHTML = `<strong>${selMeta.name} (${selMeta.short}) — ${riasec[selMeta.code]}%:</strong> ${selMeta.desc}`;
+      }
+    }
+
+    function selectRiasecDim(code) {
+      appState.selectedRiasecDim = code;
+      if (appState.scores) {
+        renderRiasecBars(appState.scores.riasec);
+      }
+      persistState();
+    }
+
+    function renderOceanAndAptitudes(sc) {
+      const modeBadge = document.getElementById(`ocean-mode-badge`);
+      const modeNote = document.getElementById(`ocean-mode-note`);
+      const oceanList = document.getElementById(`ocean-bars-list`);
+      const aptGrid = document.getElementById(`aptitude-chips-grid`);
+
+      if (modeBadge) {
+        modeBadge.textContent = sc.oceanMeasured ? `Directly Measured (IPIP)` : `Estimated from Quick Screen`;
+      }
+      if (modeNote) {
+        modeNote.textContent = sc.oceanMeasured
+          ? `Measured via 10 public-domain IPIP Big Five items. Conscientiousness & Openness positively link to career maturity.`
+          : `Estimated from your Quick Screen profile. Take the Comprehensive Assessment for direct IPIP Big Five measurement.`;
+      }
+
+      if (oceanList) {
+        oceanList.innerHTML = OCEAN_META.map(function (m) {
+          const val = sc.ocean[m.key] || 50;
+          return `<div class="ocean-item">
+            <div class="ocean-top">
+              <span>${m.name}</span>
+              <span class="mono-score">${val}%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${val}%; background:${m.color};"></div></div>
+            <p class="ocean-note">${m.note}</p>
+          </div>`;
+        }).join(``);
+      }
+
+      if (aptGrid) {
+        aptGrid.innerHTML = APTITUDE_META.map(function (a) {
+          return `<div class="aptitude-chip">
+            <span class="aptitude-chip-label">${a.name}</span>
+            <span class="aptitude-chip-val">${sc.apt[a.key] || 50}%</span>
+          </div>`;
+        }).join(``);
+      }
+    }
+
+    /* =========================================================================
+       SCCT TRANSITION & PARENTAL SUPPORT SIMULATOR
+       ========================================================================= */
+    function updateScctSimulator(skipPersist) {
+      const effEl = document.getElementById(`sim-efficacy`);
+      const expEl = document.getElementById(`sim-expectations`);
+      const supEl = document.getElementById(`sim-support`);
+      if (!effEl || !expEl || !supEl) return;
+
+      const eff = parseFloat(effEl.value);
+      const exp = parseFloat(expEl.value);
+      const sup = parseFloat(supEl.value);
+
+      appState.scctSim = { efficacy: eff, expectations: exp, support: sup };
+
+      const effVal = document.getElementById(`sim-efficacy-val`);
+      const expVal = document.getElementById(`sim-expectations-val`);
+      const supVal = document.getElementById(`sim-support-val`);
+      if (effVal) effVal.textContent = `${eff.toFixed(1)} / 5`;
+      if (expVal) expVal.textContent = `${exp.toFixed(1)} / 5`;
+      if (supVal) supVal.textContent = `${sup.toFixed(1)} / 5`;
+
+      /* Calculate transition readiness index (grounded in SCCT moderation dynamics) */
+      const readinessPct = Math.round(((eff * 0.35 + exp * 0.40 + sup * 0.25) / 5) * 100);
+      const kpiReadiness = document.getElementById(`kpi-readiness`);
+      const badge = document.getElementById(`scct-readiness-badge`);
+      const insight = document.getElementById(`scct-insight-box`);
+
+      if (kpiReadiness) kpiReadiness.textContent = `${readinessPct}%`;
+      if (badge) {
+        if (readinessPct >= 80) {
+          badge.textContent = `Strong Transition Readiness (${readinessPct}%)`;
+          badge.className = `badge badge-positive`;
+        } else if (readinessPct >= 60) {
+          badge.textContent = `Growing Readiness (${readinessPct}%)`;
+          badge.className = `badge badge-amber`;
+        } else {
+          badge.textContent = `Needs Guided Exploration (${readinessPct}%)`;
+          badge.className = `badge badge-violet`;
+        }
+      }
+
+      if (insight) {
+        let msg = ``;
+        if (sup >= 4 && eff <= 2.5) {
+          msg = `<strong>Protective Parental Buffering:</strong> Longitudinal SCCT research (Neuenschwander &amp; Hofmann, 2022) shows high parental/mentor support compensates for lower self-efficacy by helping you gather realistic work knowledge and avoid poor job matches.`;
+        } else if (sup >= 4 && eff >= 4) {
+          msg = `<strong>High Agency + Strong Support:</strong> You combine confident self-efficacy with supportive guidance. Keep owning your exploration directly—talk to working professionals and test micro-projects so you steer the choice yourself.`;
+        } else if (sup <= 2.5 && eff <= 2.5) {
+          msg = `<strong>Priority Action Recommended:</strong> When both self-efficacy and family support feel low, structured school counselling, short internships, and teacher mentorship make the biggest difference in clarifying work expectations.`;
+        } else {
+          msg = `<strong>Independent Decision Pathway:</strong> With moderate-to-high self-efficacy, your realistic expectations of daily work conditions predict smooth adjustment. Seek organisations or universities with clear onboarding, defined training steps, and regular feedback.`;
+        }
+        insight.innerHTML = `${msg}<br><span style="display:inline-block; margin-top:6px;"><strong>Workplace Onboarding Tip:</strong> Look for training companies, internships, or university programmes that clearly define sequential milestones and pair newcomers with a mentor.</span>`;
+      }
+
+      if (!skipPersist) persistState();
+    }
+
+    /* =========================================================================
+       CAREERS EXPLORER, FILTERING & SHORTLIST
+       ========================================================================= */
+    function renderClusterFilterPills() {
+      const wrap = document.getElementById(`cluster-filter-pills`);
+      if (!wrap) return;
+      const clusters = [`All`, `Tech & Data`, `Finance & Business`, `Engineering & Built`, `Health & Psychology`, `Design & Media`, `Education & Policy`];
+      wrap.innerHTML = clusters.map(function (c) {
+        const act = appState.activeCluster === c ? ` active` : ``;
+        return `<button type="button" class="pill-filter${act}" onclick="setClusterFilter('${c}')">${c}</button>`;
+      }).join(``);
+    }
+
+    function setClusterFilter(cluster) {
+      appState.activeCluster = cluster;
+      renderClusterFilterPills();
+      renderCareersGrid();
+      persistState();
+    }
+
+    function getFitBadgeStyle(fit) {
+      if (fit >= 82) return `badge-positive`;
+      if (fit >= 68) return `badge-indigo`;
+      return `badge-amber`;
+    }
+
+    function renderCareersGrid() {
+      if (!appState.scores) return;
+      const grid = document.getElementById(`careers-grid`);
+      if (!grid) return;
+
+      const searchEl = document.getElementById(`career-search`);
+      const sortEl = document.getElementById(`career-sort`);
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const sortMode = sortEl ? sortEl.value : `fit`;
+
+      let items = CAREERS_DB.map(function (c) {
+        return Object.assign({}, c, { fit: computeCareerFit(c, appState.scores) });
+      });
+
+      if (appState.activeCluster && appState.activeCluster !== `All`) {
+        items = items.filter(function (c) { return c.cluster === appState.activeCluster; });
+      }
+
+      if (query.length > 0) {
+        items = items.filter(function (c) {
+          const hay = `${c.title} ${c.cluster} ${c.summary} ${c.subjects} ${c.pathways}`.toLowerCase();
+          return hay.indexOf(query) !== -1;
+        });
+      }
+
+      if (sortMode === `alpha`) {
+        items.sort(function (a, b) { return a.title.localeCompare(b.title); });
+      } else {
+        items.sort(function (a, b) { return b.fit - a.fit; });
+      }
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="career-meta-box" style="grid-column: 1 / -1;">
+          <strong>No matching professions for that filter.</strong>
+          <span>Try clearing your search box or switching back to "All" career clusters.</span>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(function (c, idx) {
+        const isShortlisted = appState.shortlist.indexOf(c.id) !== -1;
+        const printHide = idx >= 6 && !isShortlisted ? ` print-hide` : ``;
+        return `<article class="career-card${isShortlisted ? ` shortlisted` : ``}${printHide}">
+          <div style="display:grid; gap:var(--space-sm);">
+            <div class="career-card-top">
+              <div>
+                <span class="badge badge-blue" style="margin-bottom:6px;">${c.cluster}</span>
+                <h4 class="career-title">${c.title}</h4>
+              </div>
+              <span class="fit-pill ${getFitBadgeStyle(c.fit)}">${c.fit}% Fit</span>
+            </div>
+            <p style="margin:0; color:var(--on-surface-variant); font-size:0.9rem;">${c.summary}</p>
+            <div class="career-meta-box">
+              <div><strong>RIASEC Profile:</strong> <span style="font-family:var(--font-mono);">${c.code}</span></div>
+              <div><strong>Secondary Subjects:</strong> ${c.subjects}</div>
+              <div><strong>Global Pathways:</strong> ${c.pathways}</div>
+            </div>
+          </div>
+          <div class="career-actions no-print">
+            <button type="button" class="btn btn-outline btn-sm" onclick="inspectCareer('${c.id}')">Why This Fits &amp; Steps</button>
+            <button type="button" class="btn ${isShortlisted ? `btn-teal` : `btn-secondary`} btn-sm" onclick="toggleShortlist('${c.id}')">
+              ${isShortlisted ? `✓ Shortlisted` : `+ Shortlist`}
+            </button>
+          </div>
+        </article>`;
+      }).join(``);
+
+      renderCareerInspector();
+    }
+
+    function inspectCareer(id) {
+      appState.inspectedCareerId = appState.inspectedCareerId === id ? null : id;
+      renderCareerInspector();
+      const insp = document.getElementById(`career-inspector`);
+      if (insp && !insp.classList.contains(`hidden`)) {
+        insp.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+      persistState();
+    }
+
+    function renderCareerInspector() {
+      const box = document.getElementById(`career-inspector`);
+      if (!box) return;
+      if (!appState.inspectedCareerId || !appState.scores) {
+        box.classList.add(`hidden`);
+        return;
+      }
+
+      const career = CAREERS_DB.find(function (c) { return c.id === appState.inspectedCareerId; });
+      if (!career) {
+        box.classList.add(`hidden`);
+        return;
+      }
+
+      const fit = computeCareerFit(career, appState.scores);
+      const stepsHtml = career.validation.map(function (st) { return `<li>${st}</li>`; }).join(``);
+
+      box.classList.remove(`hidden`);
+      box.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-sm); flex-wrap:wrap;">
+        <div>
+          <span class="badge badge-indigo">Detailed Person–Job Fit Breakdown</span>
+          <h4 style="font-family:var(--font-headline); font-size:1.3rem; margin:6px 0 0;">${career.title} — ${fit}% Overall Fit</h4>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="inspectCareer('${career.id}')">Close Inspector</button>
+      </div>
+      <div class="dashboard-grid-2">
+        <div>
+          <strong>Recommended Global Preparation:</strong>
+          <p style="margin:4px 0 8px; font-size:0.92rem;"><strong>Subjects:</strong> ${career.subjects}</p>
+          <p style="margin:0; font-size:0.92rem;"><strong>Post-Secondary Routes:</strong> ${career.pathways}</p>
+        </div>
+        <div>
+          <strong>First 3 Experiential Validation Steps:</strong>
+          <ol class="feature-list" style="margin-top:4px; color:var(--on-surface);">${stepsHtml}</ol>
+        </div>
+      </div>`;
+    }
+
+    function toggleShortlist(id) {
+      const idx = appState.shortlist.indexOf(id);
+      if (idx !== -1) {
+        appState.shortlist.splice(idx, 1);
+      } else {
+        if (appState.shortlist.length >= 4) {
+          appState.shortlist.shift();
+        }
+        appState.shortlist.push(id);
+      }
+      if (appState.shortlist.length >= 2) {
+        appState.checklist[`act-2`] = true;
+      }
+      renderCareersGrid();
+      renderShortlistPanel();
+      renderActionChecklist();
+      persistState();
+    }
+
+    function renderShortlistPanel() {
+      const badge = document.getElementById(`shortlist-counter-badge`);
+      const panel = document.getElementById(`shortlist-panel`);
+      if (badge) badge.textContent = `${appState.shortlist.length} / 4 Shortlisted`;
+      if (!panel || !appState.scores) return;
+
+      if (appState.shortlist.length === 0) {
+        panel.innerHTML = `<div class="career-meta-box">
+          <strong>No professions shortlisted yet.</strong>
+          <span>Click "+ Shortlist" on 2 to 4 professions above to compare their RIASEC fit and global academic subjects side by side.</span>
+        </div>`;
+        return;
+      }
+
+      const cards = appState.shortlist.map(function (id) {
+        const c = CAREERS_DB.find(function (item) { return item.id === id; });
+        if (!c) return ``;
+        const fit = computeCareerFit(c, appState.scores);
+        return `<div class="shortlist-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+            <strong>${c.title}</strong>
+            <span class="mono-score" style="color:var(--teal);">${fit}%</span>
+          </div>
+          <span style="font-size:0.8rem; color:var(--on-surface-variant);">RIASEC: ${c.code} · ${c.cluster}</span>
+          <span style="font-size:0.82rem;"><strong>Subjects:</strong> ${c.subjects}</span>
+          <button type="button" class="btn btn-secondary btn-sm no-print" style="margin-top:4px;" onclick="toggleShortlist('${c.id}')">Remove</button>
+        </div>`;
+      }).join(``);
+
+      panel.innerHTML = `<div class="shortlist-grid">${cards}</div>`;
+    }
+
+    /* =========================================================================
+       ACTION CHECKLIST, GOAL NOTE, EXPORT & PRINT
+       ========================================================================= */
+    function renderActionChecklist() {
+      const wrap = document.getElementById(`action-checklist`);
+      const badge = document.getElementById(`checklist-progress-badge`);
+      if (!wrap) return;
+
+      let done = 0;
+      wrap.innerHTML = ACTION_STEPS_META.map(function (item) {
+        const checked = Boolean(appState.checklist[item.id]);
+        if (checked) done += 1;
+        return `<label class="check-item">
+          <input type="checkbox" ${checked ? `checked` : ``} onchange="toggleActionItem('${item.id}', this.checked)">
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--primary);">${item.stage}</div>
+            <div style="font-size:0.92rem;">${item.text}</div>
+          </div>
+        </label>`;
+      }).join(``);
+
+      if (badge) badge.textContent = `${done} / ${ACTION_STEPS_META.length} Completed`;
+    }
+
+    function toggleActionItem(id, isChecked) {
+      appState.checklist[id] = isChecked;
+      renderActionChecklist();
+      persistState();
+    }
+
+    function saveGoalNote(val) {
+      appState.goalNote = val;
+      persistState();
+    }
+
+    function printSummary() {
+      window.print();
+    }
+
+    function exportSummaryText() {
+      if (!appState.scores) return;
+      const sc = appState.scores;
+      const ranked = CAREERS_DB.map(function (c) {
+        return Object.assign({}, c, { fit: computeCareerFit(c, sc) });
+      }).sort(function (a, b) { return b.fit - a.fit; }).slice(0, 5);
+
+      const lines = [
+        `FUTUREFIT COMPASS — PERSONALISED CAREER SUMMARY`,
+        `================================================`,
+        `Student Name: ${appState.profile.name}`,
+        `Age: ${appState.profile.age}`,
+        `Educational Stage: ${appState.profile.stage}`,
+        `Track: ${sc.track === `comprehensive` ? `Comprehensive OCEAN + RIASEC` : `Quick 90-Second Screen`}`,
+        ``,
+        `TOP RIASEC CODE: ${sc.topCode}`,
+        `R=${sc.riasec.R}% | I=${sc.riasec.I}% | A=${sc.riasec.A}% | S=${sc.riasec.S}% | E=${sc.riasec.E}% | C=${sc.riasec.C}%`,
+        ``,
+        `BIG FIVE (OCEAN):`,
+        `Openness=${sc.ocean.O}% | Conscientiousness=${sc.ocean.C}% | Extraversion=${sc.ocean.E}% | Agreeableness=${sc.ocean.A}% | Emotional Stability=${sc.ocean.S}%`,
+        ``,
+        `TOP 5 MATCHED PROFESSIONS:`,
+        ...ranked.map(function (c, i) {
+          return `${i + 1}. ${c.title} (${c.fit}% Fit) — Subjects: ${c.subjects} | Pathways: ${c.pathways}`;
+        }),
+        ``,
+        `PERSONAL GOAL NOTE: ${appState.goalNote || `(None entered yet)`}`,
+        ``,
+        `Built on open scientific frameworks including the public-domain International Personality Item Pool (IPIP) and Holland’s RIASEC / O*NET vocational taxonomy.`
+      ];
+
+      const textContent = lines.join(`\n`);
+      const safeName = (appState.profile.name || `student`).toLowerCase().replace(/[^a-z0-9]+/g, `_`);
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+          window.notebookAppApi.triggerFileDownload({
+            content: textContent,
+            contentType: `text/plain`,
+            encoding: `UTF-8`,
+            filename: `futurefit_${safeName}_summary.txt`
+          });
+          return;
+        }
+      } catch (e) {
+        /* Fallback to local blob download when run standalone offline */
+      }
+      const blob = new Blob([textContent], { type: `text/plain;charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = `futurefit_${safeName}_summary.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    /* =========================================================================
+       NAVIGATION & RESET
+       ========================================================================= */
+    function switchView(viewName, skipPersist) {
+      const views = [`welcome`, `assessment`, `dashboard`];
+      views.forEach(function (v) {
+        const el = document.getElementById(`view-${v}`);
+        const nav = document.getElementById(`nav-${v}`);
+        if (el) el.classList.toggle(`hidden`, v !== viewName);
+        if (nav) nav.classList.toggle(`active`, v === viewName);
+      });
+      appState.view = viewName;
+      updateNavButtons();
+      if (!skipPersist) persistState();
+    }
+
+    function updateNavButtons() {
+      const navAssess = document.getElementById(`nav-assessment`);
+      const navDash = document.getElementById(`nav-dashboard`);
+      const hasProfile = Boolean(appState.profile.name && appState.profile.name.length > 0);
+      const hasAnswers = Object.keys(appState.answers || {}).length > 0;
+      if (navAssess) navAssess.disabled = !(hasProfile && (hasAnswers || appState.view === `assessment`));
+      if (navDash) navDash.disabled = !appState.scores;
+    }
+
+    function handleResetApp(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset All Data`;
+      }
+      appState = cloneObj(DEFAULT_STATE);
+      syncProfileInputsFromState();
+      renderClusterFilterPills();
+      switchView(`welcome`);
+      persistState();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
